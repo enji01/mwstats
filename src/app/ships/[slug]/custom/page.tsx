@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { resolveCustomShipLoadout } from "@/lib/catalog-queries";
 import { encodeSlotOverrides } from "@/lib/customization";
+import { getPresetById } from "@/lib/presets";
 import { CustomShipClient } from "@/components/CustomShipClient";
 
 export const dynamic = "force-dynamic";
@@ -27,14 +28,20 @@ export default async function CustomShipStatsPage({
       ? parsedPresetId
       : undefined;
 
+  const existingPreset = presetId ? getPresetById(presetId) : null;
+  const matchingPreset =
+    existingPreset && existingPreset.ship.slug === slug ? existingPreset : null;
+
   return (
     <CustomShipClient
       ship={resolved.ship}
       slots={resolved.slots}
       combatStats={resolved.combatStats}
       encodedSlots={encodedSlots}
-      presetId={presetId}
-      modifiedCount={Object.keys(resolved.appliedOverrides).length}
+      appliedOverrides={resolved.appliedOverrides}
+      presetId={matchingPreset?.preset.id}
+      initialPresetName={matchingPreset?.preset.name ?? ""}
+      initialPresetNote={matchingPreset?.preset.note ?? ""}
     />
   );
 }
