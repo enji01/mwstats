@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "../styles/design-tokens.css";
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
