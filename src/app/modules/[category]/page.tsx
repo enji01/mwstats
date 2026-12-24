@@ -21,6 +21,7 @@ export default async function ModulesCategoryPage({
     type: m.subcategory || catMeta.label,
     rarity: m.rarity,
     tier: m.tier,
+    country: m.country,
     imagePath: m.imagePath,
     href: `/modules/${m.category}/${m.slug}`,
     compareKind: "module" as const,

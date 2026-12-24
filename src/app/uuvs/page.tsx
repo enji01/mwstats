@@ -11,6 +11,7 @@ export default function UuvsPage() {
     type: u.type,
     rarity: u.rarity,
     tier: u.tier,
+    country: u.country,
     imagePath: u.imagePath,
     href: `/uuvs/${u.slug}`,
     compareKind: "uuv" as const,

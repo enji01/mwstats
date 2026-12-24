@@ -21,6 +21,7 @@ export default async function AircraftCategoryPage({
     type: catMeta.label,
     rarity: a.rarity,
     tier: a.tier,
+    country: a.country,
     imagePath: a.imagePath,
     href: `/aircraft/${a.category}/${a.slug}`,
     compareKind: "aircraft" as const,

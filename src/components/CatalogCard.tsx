@@ -10,6 +10,7 @@ export interface CatalogCardItem {
   type: string;
   rarity: string;
   tier: string;
+  country?: string;
   imagePath: string;
   href: string;
   compareKind: "ship" | "module" | "aircraft" | "uuv";
