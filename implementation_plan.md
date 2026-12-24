@@ -1,4 +1,4 @@
-# [TECH SPEC] [FEAT] Issue #9: E2-S2 Filter Drawer Kanan & Global Search Lintas Kategori
-- **Target GitHub Issue:** #9
-- **Branch Terkait:** `feature/issue-9-filter-drawer-global-search`
-- **Arsip Permanen:** `docs/specs/issue-09-feat-filter-drawer-global-search.md`
+# [TECH SPEC] [FEAT] Issue #11: E2-S3 Layar Kustomisasi Persenjataan Kapal
+- **Target GitHub Issue:** #11
+- **Branch Terkait:** `feature/issue-11-ship-weapon-customization`
+- **Arsip Permanen:** `docs/specs/issue-11-feat-ship-weapon-customization.md`
