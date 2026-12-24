@@ -2,9 +2,9 @@
 
 Aplikasi web kalkulator *loadout* dan katalog **Modern Warships** yang berjalan 100% di `localhost` dengan antarmuka *Dark Tactical Naval 1:1* ala `mwstats.info`.
 
-## Fitur Utama (Rencana Pengembangan)
+## Fitur Utama
 
-- **Katalog Tempur Lengkap:** `Ships`, `Modules` (6 subkategori), `Aircraft` (5 subkategori), dan `Unmanned Vessels` (*static seed* akurat di SQLite lokal).
+- **Katalog Tempur Lengkap:** `Ships` (257), `Modules` (6 subkategori, 822 item), `Aircraft` (5 subkategori, 256 item), dan `Unmanned Vessels` (14 item) berbasis *static seed* ter-versioning (`src/db/seed/catalog.json`) yang otomatis mengisi SQLite lokal (`./data/mwstats.db`).
 - **Kustomisasi Slot Senjata:** Mengganti senjata pada slot terbuka (*available*), sementara slot `LOCKED` tetap terkunci permanen.
 - **Kalkulasi Dinamis DPM & Burst Damage:** Menghitung ulang *Maximum Potential DPM* dan *Burst Damage* (**Sebelum & Sesudah Upgrade**) beserta rincian *vs surface / air / underwater*.
 - **Manajemen Preset:** Simpan, lihat lewat menu sidebar `Preset`, edit, dan hapus racikan kapal ke SQLite lokal.
@@ -13,7 +13,7 @@ Aplikasi web kalkulator *loadout* dan katalog **Modern Warships** yang berjalan 
 ## Tech Stack
 
 - **Framework:** Next.js (App Router, TypeScript)
-- **Styling:** Tailwind CSS v4 (`src/styles/design-tokens.css`)
+- **Styling:** Tailwind CSS v4 (`src/app/globals.css` — `@theme` *Dark Tactical Naval* tokens)
 - **Database:** SQLite lokal (`./data/mwstats.db`) via Drizzle ORM (`drizzle-orm/sqlite-proxy`) + `node:sqlite`
 - **Testing & Linting:** Vitest, Playwright, ESLint, `tsc --noEmit`
 
@@ -34,10 +34,13 @@ cd mwstats
 # 2. Install dependensi
 npm.cmd install
 
-# 3. (Opsional) Install browser Chromium untuk tes visual Playwright
+# 3. (Opsional) Seed ulang database lokal manual (auto-seed sudah berjalan saat server/test dijalankan)
+npm.cmd run seed
+
+# 4. (Opsional) Install browser Chromium untuk tes visual Playwright
 npx.cmd playwright install chromium
 
-# 4. Jalankan server pengembangan di localhost:3000
+# 5. Jalankan server pengembangan di localhost:3000
 npm.cmd run dev
 ```
 
