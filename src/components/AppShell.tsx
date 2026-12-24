@@ -7,6 +7,7 @@ import {
   NAV_MODULE_CATEGORIES,
   NAV_AIRCRAFT_CATEGORIES,
 } from "@/lib/nav-config";
+import { CompareTray } from "./CompareTray";
 
 interface AppShellProps {
   children: ReactNode;
@@ -254,7 +255,8 @@ export function AppShell({ children }: AppShellProps) {
       ) : null}
 
       {/* Main Content */}
-      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+      <main className="min-w-0 flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-8">{children}</main>
+      <CompareTray />
     </div>
   );
 }
