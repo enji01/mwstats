@@ -6,7 +6,13 @@ import {
   NAV_AIRCRAFT_CATEGORIES,
   getRarityColor,
 } from "./nav-config";
-import type { ResolvedSlot, SlotItemKind } from "./combat-stats";
+import { calculateShipCombatStats, type ResolvedSlot, type ShipCombatStats, type SlotItemKind } from "./combat-stats";
+import {
+  applyCandidateOverridesToSlots,
+  decodeSlotOverrides,
+  validateSlotOverrides,
+  type SlotCandidateItem,
+} from "./customization";
 
 export { NAV_MODULE_CATEGORIES, NAV_AIRCRAFT_CATEGORIES, getRarityColor };
 
@@ -1068,8 +1074,6 @@ export function searchCatalog(
   };
 }
 
-import type { SlotCandidateItem } from "./customization";
-
 export function listSlotCandidates(
   slotCategory: string,
   itemKind: SlotItemKind,
@@ -1254,4 +1258,70 @@ export function listSlotCandidates(
     burstUnderwaterBase: r.burst_underwater_base,
     burstUnderwaterMax: r.burst_underwater_max,
   }));
+}
+
+export interface CustomShipLoadoutResult {
+  ship: ShipRecord;
+  defaultSlots: ResolvedSlot[];
+  slots: ResolvedSlot[];
+  combatStats: ShipCombatStats;
+  appliedOverrides: Record<number, string>;
+  validationErrors: string[];
+}
+
+export function resolveCustomShipLoadout(
+  slug: string,
+  rawOverrides: string | Record<number, string> | undefined | null,
+  client: DatabaseSync = getDefaultSqlite()
+): CustomShipLoadoutResult | null {
+  const detail = getShipDetailBySlug(slug, client);
+  if (!detail) return null;
+
+  const decoded =
+    typeof rawOverrides === "string" || rawOverrides == null
+      ? decodeSlotOverrides(rawOverrides)
+      : rawOverrides;
+
+  if (Object.keys(decoded).length === 0) {
+    return {
+      ship: detail.ship,
+      defaultSlots: detail.slots,
+      slots: detail.slots,
+      combatStats: calculateShipCombatStats(detail.slots),
+      appliedOverrides: {},
+      validationErrors: [],
+    };
+  }
+
+  const candidateLookup = new Map<string, SlotCandidateItem>();
+  const fetchedKeys = new Set<string>();
+  for (const slot of detail.slots) {
+    if (slot.locked) continue;
+    const key = `${slot.itemKind}:${slot.slotCategory}`;
+    if (fetchedKeys.has(key)) continue;
+    fetchedKeys.add(key);
+    for (const item of listSlotCandidates(slot.slotCategory, slot.itemKind, client)) {
+      candidateLookup.set(item.slug, item);
+    }
+  }
+
+  const { sanitized, errors } = validateSlotOverrides(
+    detail.slots,
+    decoded,
+    candidateLookup
+  );
+  const resolvedSlots = applyCandidateOverridesToSlots(
+    detail.slots,
+    sanitized,
+    candidateLookup
+  );
+
+  return {
+    ship: detail.ship,
+    defaultSlots: detail.slots,
+    slots: resolvedSlots,
+    combatStats: calculateShipCombatStats(resolvedSlots),
+    appliedOverrides: sanitized,
+    validationErrors: errors,
+  };
 }
