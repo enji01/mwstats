@@ -1067,3 +1067,191 @@ export function searchCatalog(
     uuvs: uuvList,
   };
 }
+
+import type { SlotCandidateItem } from "./customization";
+
+export function listSlotCandidates(
+  slotCategory: string,
+  itemKind: SlotItemKind,
+  client: DatabaseSync = getDefaultSqlite()
+): SlotCandidateItem[] {
+  ensureSeeded(client);
+
+  if (itemKind === "module") {
+    const rows = client
+      .prepare(
+        `SELECT slug, name, category, rarity, tier, target, image_path,
+                dpm_base, dpm_max, burst_base, burst_max,
+                can_target_surface, can_target_air, can_target_underwater
+         FROM modules
+         WHERE category = ?
+         ${ORDER_CLAUSE}`
+      )
+      .all(slotCategory) as Array<{
+      slug: string;
+      name: string;
+      category: string;
+      rarity: string;
+      tier: string;
+      target: string;
+      image_path: string;
+      dpm_base: number;
+      dpm_max: number;
+      burst_base: number;
+      burst_max: number;
+      can_target_surface: number;
+      can_target_air: number;
+      can_target_underwater: number;
+    }>;
+
+    return rows.map((r) => ({
+      slug: r.slug,
+      name: r.name,
+      category: r.category,
+      itemKind: "module",
+      rarity: r.rarity,
+      tier: r.tier,
+      target: r.target,
+      imagePath: r.image_path,
+      dpmBase: r.dpm_base,
+      dpmMax: r.dpm_max,
+      burstBase: r.burst_base,
+      burstMax: r.burst_max,
+      canTargetSurface: r.can_target_surface === 1,
+      canTargetAir: r.can_target_air === 1,
+      canTargetUnderwater: r.can_target_underwater === 1,
+    }));
+  }
+
+  if (itemKind === "aircraft") {
+    const rows = client
+      .prepare(
+        `SELECT slug, name, category, rarity, tier, image_path,
+                dpm_base, dpm_max, dpm_surface_base, dpm_surface_max, dpm_air_base, dpm_air_max,
+                dpm_underwater_base, dpm_underwater_max,
+                burst_base, burst_max, burst_surface_base, burst_surface_max,
+                burst_air_base, burst_air_max, burst_underwater_base, burst_underwater_max
+         FROM aircraft
+         WHERE category = ?
+         ${ORDER_CLAUSE}`
+      )
+      .all(slotCategory) as Array<{
+      slug: string;
+      name: string;
+      category: string;
+      rarity: string;
+      tier: string;
+      image_path: string;
+      dpm_base: number;
+      dpm_max: number;
+      dpm_surface_base: number;
+      dpm_surface_max: number;
+      dpm_air_base: number;
+      dpm_air_max: number;
+      dpm_underwater_base: number;
+      dpm_underwater_max: number;
+      burst_base: number;
+      burst_max: number;
+      burst_surface_base: number;
+      burst_surface_max: number;
+      burst_air_base: number;
+      burst_air_max: number;
+      burst_underwater_base: number;
+      burst_underwater_max: number;
+    }>;
+
+    return rows.map((r) => ({
+      slug: r.slug,
+      name: r.name,
+      category: r.category,
+      itemKind: "aircraft",
+      rarity: r.rarity,
+      tier: r.tier,
+      target: "",
+      imagePath: r.image_path,
+      dpmBase: r.dpm_base,
+      dpmMax: r.dpm_max,
+      burstBase: r.burst_base,
+      burstMax: r.burst_max,
+      canTargetSurface: r.dpm_surface_base > 0 || r.burst_surface_base > 0,
+      canTargetAir: r.dpm_air_base > 0 || r.burst_air_base > 0,
+      canTargetUnderwater: r.dpm_underwater_base > 0 || r.burst_underwater_base > 0,
+      dpmSurfaceBase: r.dpm_surface_base,
+      dpmSurfaceMax: r.dpm_surface_max,
+      dpmAirBase: r.dpm_air_base,
+      dpmAirMax: r.dpm_air_max,
+      dpmUnderwaterBase: r.dpm_underwater_base,
+      dpmUnderwaterMax: r.dpm_underwater_max,
+      burstSurfaceBase: r.burst_surface_base,
+      burstSurfaceMax: r.burst_surface_max,
+      burstAirBase: r.burst_air_base,
+      burstAirMax: r.burst_air_max,
+      burstUnderwaterBase: r.burst_underwater_base,
+      burstUnderwaterMax: r.burst_underwater_max,
+    }));
+  }
+
+  const rows = client
+    .prepare(
+      `SELECT slug, name, rarity, tier, image_path,
+              dpm_base, dpm_max, dpm_surface_base, dpm_surface_max, dpm_air_base, dpm_air_max,
+              dpm_underwater_base, dpm_underwater_max,
+              burst_base, burst_max, burst_surface_base, burst_surface_max,
+              burst_air_base, burst_air_max, burst_underwater_base, burst_underwater_max
+       FROM uuvs
+       ${ORDER_CLAUSE}`
+    )
+    .all() as Array<{
+    slug: string;
+    name: string;
+    rarity: string;
+    tier: string;
+    image_path: string;
+    dpm_base: number;
+    dpm_max: number;
+    dpm_surface_base: number;
+    dpm_surface_max: number;
+    dpm_air_base: number;
+    dpm_air_max: number;
+    dpm_underwater_base: number;
+    dpm_underwater_max: number;
+    burst_base: number;
+    burst_max: number;
+    burst_surface_base: number;
+    burst_surface_max: number;
+    burst_air_base: number;
+    burst_air_max: number;
+    burst_underwater_base: number;
+    burst_underwater_max: number;
+  }>;
+
+  return rows.map((r) => ({
+    slug: r.slug,
+    name: r.name,
+    category: "uuv",
+    itemKind: "uuv",
+    rarity: r.rarity,
+    tier: r.tier,
+    target: "",
+    imagePath: r.image_path,
+    dpmBase: r.dpm_base,
+    dpmMax: r.dpm_max,
+    burstBase: r.burst_base,
+    burstMax: r.burst_max,
+    canTargetSurface: r.dpm_surface_base > 0 || r.burst_surface_base > 0,
+    canTargetAir: r.dpm_air_base > 0 || r.burst_air_base > 0,
+    canTargetUnderwater: r.dpm_underwater_base > 0 || r.burst_underwater_base > 0,
+    dpmSurfaceBase: r.dpm_surface_base,
+    dpmSurfaceMax: r.dpm_surface_max,
+    dpmAirBase: r.dpm_air_base,
+    dpmAirMax: r.dpm_air_max,
+    dpmUnderwaterBase: r.dpm_underwater_base,
+    dpmUnderwaterMax: r.dpm_underwater_max,
+    burstSurfaceBase: r.burst_surface_base,
+    burstSurfaceMax: r.burst_surface_max,
+    burstAirBase: r.burst_air_base,
+    burstAirMax: r.burst_air_max,
+    burstUnderwaterBase: r.burst_underwater_base,
+    burstUnderwaterMax: r.burst_underwater_max,
+  }));
+}
