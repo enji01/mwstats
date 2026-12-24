@@ -1,41 +1,55 @@
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { drizzle } from "drizzle-orm/sqlite-proxy";
+import fs from "node:fs";
 import path from "node:path";
 import * as schema from "./schema";
+import { ensureSeeded } from "./seed";
 
-const dbPath = path.join(process.cwd(), "data", "mwstats.db");
+const dbDir = path.join(process.cwd(), "data");
+if (!fs.existsSync(dbDir)) {
+  fs.mkdirSync(dbDir, { recursive: true });
+}
+
+const dbPath = path.join(dbDir, "mwstats.db");
 
 const globalForSqlite = globalThis as unknown as {
   mwstatsSqlite?: DatabaseSync;
+  mwstatsSeeded?: boolean;
 };
 
-const sqlite = globalForSqlite.mwstatsSqlite ?? new DatabaseSync(dbPath);
+export const sqlite = globalForSqlite.mwstatsSqlite ?? new DatabaseSync(dbPath);
 if (process.env.NODE_ENV !== "production") {
   globalForSqlite.mwstatsSqlite = sqlite;
 }
 
-sqlite.exec("PRAGMA journal_mode = WAL;");
-sqlite.exec("PRAGMA foreign_keys = ON;");
+if (!globalForSqlite.mwstatsSeeded) {
+  ensureSeeded(sqlite);
+  globalForSqlite.mwstatsSeeded = true;
+}
 
-export const db = drizzle(
-  async (sql, params, method) => {
-    const stmt = sqlite.prepare(sql);
-    const bindParams = params as SQLInputValue[];
+export function createDrizzleFromSqlite(client: DatabaseSync) {
+  return drizzle(
+    async (sql, params, method) => {
+      const stmt = client.prepare(sql);
+      const bindParams = params as SQLInputValue[];
 
-    if (method === "run") {
-      stmt.run(...bindParams);
-      return { rows: [] };
-    }
+      if (method === "run") {
+        stmt.run(...bindParams);
+        return { rows: [] };
+      }
 
-    stmt.setReturnArrays(true);
+      stmt.setReturnArrays(true);
 
-    if (method === "get") {
-      const row = stmt.get(...bindParams) as unknown as unknown[] | undefined;
-      return { rows: row as unknown as unknown[] };
-    }
+      if (method === "get") {
+        const row = stmt.get(...bindParams) as unknown as unknown[] | undefined;
+        return { rows: row as unknown as unknown[] };
+      }
 
-    const rows = stmt.all(...bindParams) as unknown as unknown[][];
-    return { rows };
-  },
-  { schema }
-);
+      const rows = stmt.all(...bindParams) as unknown as unknown[][];
+      return { rows };
+    },
+    { schema }
+  );
+}
+
+export const db = createDrizzleFromSqlite(sqlite);
