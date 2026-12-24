@@ -50,6 +50,28 @@ export function encodeSlotOverrides(overrides: Record<number, string>): string {
     .join(",");
 }
 
+export function buildPresetCompareSlug(presetId: number): string {
+  return `preset:${presetId}`;
+}
+
+export function parsePresetCompareSlug(slug: string): number | null {
+  if (!slug.startsWith("preset:")) return null;
+  const parsed = Number(slug.slice("preset:".length));
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+}
+
+export function buildPresetCustomizeHref(
+  shipSlug: string,
+  presetId: number,
+  overrides: Record<number, string>
+): string {
+  const params = new URLSearchParams();
+  const encoded = encodeSlotOverrides(overrides);
+  if (encoded) params.set("slots", encoded);
+  params.set("presetId", String(presetId));
+  return `/ships/${shipSlug}/customize?${params.toString()}`;
+}
+
 export function decodeSlotOverrides(raw: string | undefined | null): Record<number, string> {
   if (!raw || typeof raw !== "string") return {};
   const result: Record<number, string> = {};

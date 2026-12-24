@@ -76,7 +76,11 @@ export function CustomShipClient({
       }
 
       setModalOpen(false);
-      router.push(`/presets?saved=${data.preset?.id ?? ""}`);
+      if (presetId) {
+        router.push(`/presets/${presetId}?updated=1`);
+      } else {
+        router.push(`/presets?saved=${data.preset?.id ?? ""}`);
+      }
       router.refresh();
     } catch {
       setErrorMsg("Terjadi kesalahan jaringan saat menyimpan preset.");
