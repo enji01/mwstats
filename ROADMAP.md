@@ -36,7 +36,7 @@
 ---
 
 ## 🚀 Epik 3: Etalase Lanjutan (`Compare` 3 Kolom) & Validasi Akhir (`/ship`)
-- [ ] **E3-S1** *(Depends: E2-S1, E2-S6)* **[Covers: FR-10, RULE-04]** — *Sticky Bottom Compare Tray* (maks 3 item sejenis lintas halaman) dan halaman `/compare` 3 kolom berdampingan untuk **Ships/Presets** (termasuk membandingkan kapal *default* vs *Preset* kustomnya), **Modules**, **Aircraft**, dan **Unmanned Vessels**.
+- [x] **E3-S1** *(Depends: E2-S1, E2-S6)* **[Covers: FR-10, RULE-04]** — *Sticky Bottom Compare Tray* (maks 3 item sejenis lintas halaman) dan halaman `/compare` 3 kolom berdampingan untuk **Ships/Presets** (termasuk membandingkan kapal *default* vs *Preset* kustomnya), **Modules**, **Aircraft**, dan **Unmanned Vessels** (Issue #19).
 - [ ] **E3-S2** *(Depends: E3-S1)* **[Covers: FR-01, FR-03, FR-06, FR-10]** — Validasi akhir akurasi perhitungan *DPM & Burst Damage* terhadap data referensi `mwstats.info`, penyempurnaan responsivitas desktop/mobile, dan finalisasi rilis lokal (`/ship`).
 - **🏁 Checkpoint Demo Epik 3:** Seluruh alur *Compare* hingga 3 item dan kalkulator kustomisasi *loadout* terverifikasi akurat dan siap digunakan harian di *localhost*.
 

@@ -11,6 +11,12 @@ import {
   type CatalogFilterState,
 } from "@/lib/filter-catalog";
 
+import {
+  COMPARE_UPDATED_EVENT,
+  readCompareTray,
+  toggleCompareTrayItem,
+} from "@/lib/compare-tray";
+
 interface CatalogGridClientProps {
   title: string;
   items: CatalogCardItem[];
@@ -19,7 +25,6 @@ interface CatalogGridClientProps {
 }
 
 const PAGE_SIZE = 18;
-const COMPARE_STORAGE_KEY = "mwstats_compare_tray_v1";
 
 export function CatalogGridClient({
   title,
@@ -33,16 +38,14 @@ export function CatalogGridClient({
   const [filterState, setFilterState] = useState<CatalogFilterState>(EMPTY_FILTER_STATE);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(COMPARE_STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw) as Array<{ slug: string }>;
-      if (Array.isArray(parsed)) {
-        setCompareSlugs(parsed.map((x) => x.slug));
-      }
-    } catch {
-      // Ignore
-    }
+    const sync = () => setCompareSlugs(readCompareTray().map((x) => x.slug));
+    sync();
+    window.addEventListener(COMPARE_UPDATED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(COMPARE_UPDATED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
   }, []);
 
   const filterOptions = useMemo(() => extractFilterOptions(items), [items]);
@@ -58,32 +61,12 @@ export function CatalogGridClient({
   }
 
   function handleToggleCompare(card: CatalogCardItem) {
-    try {
-      const raw = window.localStorage.getItem(COMPARE_STORAGE_KEY);
-      const existing: Array<{ slug: string; name: string; kind: string }> = raw
-        ? JSON.parse(raw)
-        : [];
-      const exists = existing.some((x) => x.slug === card.slug);
-      let next = existing;
-      if (exists) {
-        next = existing.filter((x) => x.slug !== card.slug);
-      } else {
-        const compatible =
-          existing.length === 0 || existing[0].kind === card.compareKind;
-        const base = compatible ? existing : [];
-        if (base.length < 3) {
-          next = [
-            ...base,
-            { slug: card.slug, name: card.name, kind: card.compareKind },
-          ];
-        }
-      }
-      window.localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(next));
-      setCompareSlugs(next.map((x) => x.slug));
-      window.dispatchEvent(new Event("mwstats-compare-updated"));
-    } catch {
-      // Ignore
-    }
+    const res = toggleCompareTrayItem({
+      slug: card.slug,
+      name: card.name,
+      kind: card.compareKind,
+    });
+    setCompareSlugs(res.items.map((x) => x.slug));
   }
 
   const visibleItems = filteredItems.slice(0, visibleCount);

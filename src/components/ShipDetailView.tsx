@@ -12,6 +12,11 @@ import {
   type ShipCombatStats,
 } from "@/lib/combat-stats";
 import type { ShipRecord, StatValuePair } from "@/lib/catalog-queries";
+import {
+  COMPARE_UPDATED_EVENT,
+  readCompareTray,
+  toggleCompareTrayItem,
+} from "@/lib/compare-tray";
 
 interface ShipDetailViewProps {
   mode: "default" | "custom" | "preset";
@@ -32,8 +37,6 @@ interface ShipDetailViewProps {
   compareSlug?: string;
   compareName?: string;
 }
-
-const COMPARE_STORAGE_KEY = "mwstats_compare_tray_v1";
 
 function renderStatPair(pair: StatValuePair | undefined, upgraded: boolean, decimals = 0): string {
   if (!pair) return "–";
@@ -70,42 +73,26 @@ export function ShipDetailView({
   const effectiveCompareName = compareName ?? ship.name;
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(COMPARE_STORAGE_KEY);
-      if (!raw) return;
-      const list = JSON.parse(raw) as Array<{ slug: string }>;
-      setIsInCompare(Array.isArray(list) && list.some((x) => x.slug === effectiveCompareSlug));
-    } catch {
-      // Ignore storage error
-    }
+    const sync = () => {
+      const list = readCompareTray();
+      setIsInCompare(list.some((x) => x.slug === effectiveCompareSlug));
+    };
+    sync();
+    window.addEventListener(COMPARE_UPDATED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(COMPARE_UPDATED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
   }, [effectiveCompareSlug]);
 
   function handleToggleCompare() {
-    try {
-      const raw = window.localStorage.getItem(COMPARE_STORAGE_KEY);
-      const existing: Array<{ slug: string; name: string; kind: string }> = raw
-        ? JSON.parse(raw)
-        : [];
-      const exists = existing.some((x) => x.slug === effectiveCompareSlug);
-      let next = existing;
-      if (exists) {
-        next = existing.filter((x) => x.slug !== effectiveCompareSlug);
-      } else {
-        const compatible = existing.length === 0 || existing[0].kind === "ship";
-        const base = compatible ? existing : [];
-        if (base.length < 3) {
-          next = [
-            ...base,
-            { slug: effectiveCompareSlug, name: effectiveCompareName, kind: "ship" },
-          ];
-        }
-      }
-      window.localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(next));
-      setIsInCompare(next.some((x) => x.slug === effectiveCompareSlug));
-      window.dispatchEvent(new Event("mwstats-compare-updated"));
-    } catch {
-      // Ignore storage error
-    }
+    const res = toggleCompareTrayItem({
+      slug: effectiveCompareSlug,
+      name: effectiveCompareName,
+      kind: "ship",
+    });
+    setIsInCompare(res.items.some((x) => x.slug === effectiveCompareSlug));
   }
 
   const basicKeys = ["Type", "Rarity", "Tier", "Country", "Bonus", "Date", "How to obtain"];

@@ -6,8 +6,11 @@ import { EntityImage } from "./EntityImage";
 import { getRarityColor } from "@/lib/nav-config";
 import { formatStatNumber, getSlotCategoryLabel } from "@/lib/combat-stats";
 import type { UuvDetailRecord, StatValuePair } from "@/lib/catalog-queries";
-
-const COMPARE_STORAGE_KEY = "mwstats_compare_tray_v1";
+import {
+  COMPARE_UPDATED_EVENT,
+  readCompareTray,
+  toggleCompareTrayItem,
+} from "@/lib/compare-tray";
 
 function formatPair(pair: StatValuePair | undefined, upgraded: boolean, decimals = 0): string {
   if (!pair) return "–";
@@ -26,39 +29,24 @@ export function UuvDetailView({ item }: { item: UuvDetailRecord }) {
   const rarityColor = getRarityColor(item.rarity);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(COMPARE_STORAGE_KEY);
-      if (!raw) return;
-      const list = JSON.parse(raw) as Array<{ slug: string }>;
-      setIsInCompare(Array.isArray(list) && list.some((x) => x.slug === item.slug));
-    } catch {
-      // Ignore
-    }
+    const sync = () =>
+      setIsInCompare(readCompareTray().some((x) => x.slug === item.slug));
+    sync();
+    window.addEventListener(COMPARE_UPDATED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(COMPARE_UPDATED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
   }, [item.slug]);
 
   function handleToggleCompare() {
-    try {
-      const raw = window.localStorage.getItem(COMPARE_STORAGE_KEY);
-      const existing: Array<{ slug: string; name: string; kind: string }> = raw
-        ? JSON.parse(raw)
-        : [];
-      const exists = existing.some((x) => x.slug === item.slug);
-      let next = existing;
-      if (exists) {
-        next = existing.filter((x) => x.slug !== item.slug);
-      } else {
-        const compatible = existing.length === 0 || existing[0].kind === "uuv";
-        const base = compatible ? existing : [];
-        if (base.length < 3) {
-          next = [...base, { slug: item.slug, name: item.name, kind: "uuv" }];
-        }
-      }
-      window.localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(next));
-      setIsInCompare(next.some((x) => x.slug === item.slug));
-      window.dispatchEvent(new Event("mwstats-compare-updated"));
-    } catch {
-      // Ignore
-    }
+    const res = toggleCompareTrayItem({
+      slug: item.slug,
+      name: item.name,
+      kind: "uuv",
+    });
+    setIsInCompare(res.items.some((x) => x.slug === item.slug));
   }
 
   return (
