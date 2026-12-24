@@ -1,12 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { CatalogCard, type CatalogCardItem } from "./CatalogCard";
+import { FilterDrawer } from "./FilterDrawer";
+import {
+  EMPTY_FILTER_STATE,
+  countActiveFilters,
+  extractFilterOptions,
+  filterCatalogItems,
+  type CatalogFilterState,
+} from "@/lib/filter-catalog";
 
 interface CatalogGridClientProps {
   title: string;
   items: CatalogCardItem[];
   emptyMessage?: string;
+  subtitleTag?: string;
 }
 
 const PAGE_SIZE = 18;
@@ -15,10 +24,13 @@ const COMPARE_STORAGE_KEY = "mwstats_compare_tray_v1";
 export function CatalogGridClient({
   title,
   items,
-  emptyMessage = "Belum ada unit pada kategori ini.",
+  emptyMessage = "Tidak ada unit yang sesuai filter.",
+  subtitleTag,
 }: CatalogGridClientProps) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterState, setFilterState] = useState<CatalogFilterState>(EMPTY_FILTER_STATE);
 
   useEffect(() => {
     try {
@@ -29,9 +41,21 @@ export function CatalogGridClient({
         setCompareSlugs(parsed.map((x) => x.slug));
       }
     } catch {
-      // Ignore invalid localStorage
+      // Ignore
     }
   }, []);
+
+  const filterOptions = useMemo(() => extractFilterOptions(items), [items]);
+  const filteredItems = useMemo(
+    () => filterCatalogItems(items, filterState),
+    [items, filterState]
+  );
+  const activeCount = countActiveFilters(filterState);
+
+  function handleApplyFilter(next: CatalogFilterState) {
+    setFilterState(next);
+    setVisibleCount(PAGE_SIZE);
+  }
 
   function handleToggleCompare(card: CatalogCardItem) {
     try {
@@ -58,12 +82,12 @@ export function CatalogGridClient({
       setCompareSlugs(next.map((x) => x.slug));
       window.dispatchEvent(new Event("mwstats-compare-updated"));
     } catch {
-      // Ignore storage errors
+      // Ignore
     }
   }
 
-  const visibleItems = items.slice(0, visibleCount);
-  const hasMore = visibleCount < items.length;
+  const visibleItems = filteredItems.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredItems.length;
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -71,14 +95,47 @@ export function CatalogGridClient({
         <div className="flex items-center gap-3">
           <h1 className="text-2xl font-bold text-slate-50 sm:text-3xl">{title}</h1>
           <span className="tabular-nums rounded-full border border-naval-border bg-naval-surface px-3 py-1 text-xs font-semibold text-slate-300">
-            {items.length}
+            {filteredItems.length}
           </span>
+          {subtitleTag ? (
+            <span className="hidden rounded-lg border border-naval-border bg-naval-surface px-3 py-1 text-xs text-slate-400 sm:inline-block">
+              {subtitleTag}
+            </span>
+          ) : null}
+        </div>
+
+        <div className="flex items-center gap-2">
+          {activeCount > 0 ? (
+            <button
+              type="button"
+              onClick={() => handleApplyFilter(EMPTY_FILTER_STATE)}
+              className="rounded-lg border border-naval-border-strong bg-naval-surface px-3 py-2 text-xs font-semibold text-slate-300 hover:border-blue-500"
+            >
+              Reset ({activeCount})
+            </button>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            className="rounded-lg border border-naval-border-strong bg-naval-surface px-4 py-2 text-sm font-semibold text-slate-100 transition-colors hover:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            Filter{activeCount > 0 ? ` (${activeCount})` : ""}
+          </button>
         </div>
       </div>
 
-      {items.length === 0 ? (
-        <div className="rounded-xl border border-naval-border bg-naval-surface p-8 text-center text-sm text-slate-300">
-          {emptyMessage}
+      {filteredItems.length === 0 ? (
+        <div className="rounded-xl border border-naval-border bg-naval-surface p-8 text-center">
+          <p className="text-sm text-slate-300">{emptyMessage}</p>
+          {activeCount > 0 ? (
+            <button
+              type="button"
+              onClick={() => handleApplyFilter(EMPTY_FILTER_STATE)}
+              className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500"
+            >
+              Reset filters
+            </button>
+          ) : null}
         </div>
       ) : (
         <>
@@ -100,12 +157,21 @@ export function CatalogGridClient({
                 onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
                 className="rounded-lg border border-naval-border-strong bg-naval-surface px-6 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-blue-500 hover:bg-naval-hover focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
-                Load more ({items.length - visibleItems.length} remaining)
+                Load more ({filteredItems.length - visibleItems.length} remaining)
               </button>
             </div>
           ) : null}
         </>
       )}
+
+      <FilterDrawer
+        open={drawerOpen}
+        title={`Filter ${title}`}
+        options={filterOptions}
+        activeFilter={filterState}
+        onClose={() => setDrawerOpen(false)}
+        onApply={handleApplyFilter}
+      />
     </div>
   );
 }

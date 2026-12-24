@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 interface EntityImageProps {
   src: string;
@@ -11,6 +11,15 @@ interface EntityImageProps {
 
 export function EntityImage({ src, alt, subtitle, className = "" }: EntityImageProps) {
   const [failed, setFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    setFailed(false);
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) {
+      setFailed(true);
+    }
+  }, [src]);
 
   if (failed || !src) {
     return (
@@ -28,9 +37,9 @@ export function EntityImage({ src, alt, subtitle, className = "" }: EntityImageP
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
+      ref={imgRef}
       src={src}
       alt={alt}
-      loading="lazy"
       onError={() => setFailed(true)}
       className={`h-full w-full object-contain p-2 ${className}`}
     />

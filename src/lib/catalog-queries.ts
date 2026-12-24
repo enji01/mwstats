@@ -877,3 +877,193 @@ export function getUuvDetailBySlug(
     slots: JSON.parse(r.slots_json),
   };
 }
+
+export interface GlobalSearchResults {
+  query: string;
+  total: number;
+  ships: ShipSummary[];
+  modules: ModuleSummary[];
+  aircraft: AircraftSummary[];
+  uuvs: UuvSummary[];
+}
+
+export function searchCatalog(
+  query: string,
+  client: DatabaseSync = getDefaultSqlite()
+): GlobalSearchResults {
+  ensureSeeded(client);
+  const trimmed = query.trim();
+  if (!trimmed) {
+    return { query: trimmed, total: 0, ships: [], modules: [], aircraft: [], uuvs: [] };
+  }
+
+  const pattern = `%${trimmed}%`;
+
+  const shipRows = client
+    .prepare(
+      `SELECT id, slug, name, type, rarity, tier, country, how_to_obtain, image_path
+       FROM ships
+       WHERE name LIKE ? OR type LIKE ? OR country LIKE ?
+       ${ORDER_CLAUSE}
+       LIMIT 48`
+    )
+    .all(pattern, pattern, pattern) as Array<{
+    id: number;
+    slug: string;
+    name: string;
+    type: string;
+    rarity: string;
+    tier: string;
+    country: string;
+    how_to_obtain: string;
+    image_path: string;
+  }>;
+
+  const moduleRows = client
+    .prepare(
+      `SELECT id, slug, name, category, subcategory, rarity, tier, country, target, how_to_obtain,
+              image_path, dpm_base, dpm_max, burst_base, burst_max
+       FROM modules
+       WHERE (name LIKE ? OR subcategory LIKE ? OR country LIKE ?) AND category != 'aircraft-weapon'
+       ${ORDER_CLAUSE}
+       LIMIT 48`
+    )
+    .all(pattern, pattern, pattern) as Array<{
+    id: number;
+    slug: string;
+    name: string;
+    category: string;
+    subcategory: string;
+    rarity: string;
+    tier: string;
+    country: string;
+    target: string;
+    how_to_obtain: string;
+    image_path: string;
+    dpm_base: number;
+    dpm_max: number;
+    burst_base: number;
+    burst_max: number;
+  }>;
+
+  const aircraftRows = client
+    .prepare(
+      `SELECT id, slug, name, category, rarity, tier, country, how_to_obtain,
+              image_path, dpm_base, dpm_max, burst_base, burst_max
+       FROM aircraft
+       WHERE name LIKE ? OR category LIKE ? OR country LIKE ?
+       ${ORDER_CLAUSE}
+       LIMIT 48`
+    )
+    .all(pattern, pattern, pattern) as Array<{
+    id: number;
+    slug: string;
+    name: string;
+    category: string;
+    rarity: string;
+    tier: string;
+    country: string;
+    how_to_obtain: string;
+    image_path: string;
+    dpm_base: number;
+    dpm_max: number;
+    burst_base: number;
+    burst_max: number;
+  }>;
+
+  const uuvRows = client
+    .prepare(
+      `SELECT id, slug, name, type, rarity, tier, country, how_to_obtain,
+              image_path, dpm_base, dpm_max, burst_base, burst_max
+       FROM uuvs
+       WHERE name LIKE ? OR type LIKE ? OR country LIKE ?
+       ${ORDER_CLAUSE}
+       LIMIT 48`
+    )
+    .all(pattern, pattern, pattern) as Array<{
+    id: number;
+    slug: string;
+    name: string;
+    type: string;
+    rarity: string;
+    tier: string;
+    country: string;
+    how_to_obtain: string;
+    image_path: string;
+    dpm_base: number;
+    dpm_max: number;
+    burst_base: number;
+    burst_max: number;
+  }>;
+
+  const ships = shipRows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    type: r.type,
+    rarity: r.rarity,
+    tier: r.tier,
+    country: r.country,
+    howToObtain: r.how_to_obtain,
+    imagePath: r.image_path,
+  }));
+
+  const modules = moduleRows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    category: r.category,
+    subcategory: r.subcategory,
+    rarity: r.rarity,
+    tier: r.tier,
+    country: r.country,
+    target: r.target,
+    howToObtain: r.how_to_obtain,
+    imagePath: r.image_path,
+    dpmBase: r.dpm_base,
+    dpmMax: r.dpm_max,
+    burstBase: r.burst_base,
+    burstMax: r.burst_max,
+  }));
+
+  const aircraftList = aircraftRows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    category: r.category,
+    rarity: r.rarity,
+    tier: r.tier,
+    country: r.country,
+    howToObtain: r.how_to_obtain,
+    imagePath: r.image_path,
+    dpmBase: r.dpm_base,
+    dpmMax: r.dpm_max,
+    burstBase: r.burst_base,
+    burstMax: r.burst_max,
+  }));
+
+  const uuvList = uuvRows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    type: r.type,
+    rarity: r.rarity,
+    tier: r.tier,
+    country: r.country,
+    howToObtain: r.how_to_obtain,
+    imagePath: r.image_path,
+    dpmBase: r.dpm_base,
+    dpmMax: r.dpm_max,
+    burstBase: r.burst_base,
+    burstMax: r.burst_max,
+  }));
+
+  return {
+    query: trimmed,
+    total: ships.length + modules.length + aircraftList.length + uuvList.length,
+    ships,
+    modules,
+    aircraft: aircraftList,
+    uuvs: uuvList,
+  };
+}
