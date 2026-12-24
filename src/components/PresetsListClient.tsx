@@ -9,11 +9,13 @@ import type { PresetSummary } from "@/lib/presets";
 interface PresetsListClientProps {
   presets: PresetSummary[];
   savedPresetId?: number;
+  wasDeleted?: boolean;
 }
 
 export function PresetsListClient({
   presets,
   savedPresetId,
+  wasDeleted = false,
 }: PresetsListClientProps) {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
@@ -36,6 +38,12 @@ export function PresetsListClient({
       {savedPresetId ? (
         <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
           Preset kustomisasi berhasil disimpan ke daftar Preset.
+        </div>
+      ) : null}
+
+      {wasDeleted ? (
+        <div className="rounded-xl border border-naval-border-strong bg-naval-surface px-4 py-3 text-sm text-slate-200">
+          Preset kustomisasi telah dihapus dari daftar Preset.
         </div>
       ) : null}
 

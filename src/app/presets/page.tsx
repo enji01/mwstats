@@ -6,9 +6,9 @@ export const dynamic = "force-dynamic";
 export default async function PresetsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ saved?: string }>;
+  searchParams: Promise<{ saved?: string; deleted?: string }>;
 }) {
-  const { saved } = await searchParams;
+  const { saved, deleted } = await searchParams;
   const presets = listPresets();
   const parsedSaved = saved ? Number(saved) : undefined;
   const savedPresetId =
@@ -16,5 +16,11 @@ export default async function PresetsPage({
       ? parsedSaved
       : undefined;
 
-  return <PresetsListClient presets={presets} savedPresetId={savedPresetId} />;
+  return (
+    <PresetsListClient
+      presets={presets}
+      savedPresetId={savedPresetId}
+      wasDeleted={deleted === "1"}
+    />
+  );
 }
