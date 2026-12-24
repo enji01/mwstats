@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "seed": "node src/db/seed-cli.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },
