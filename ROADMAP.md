@@ -25,7 +25,7 @@
 ---
 
 ## 🛠️ Epik 2: Katalog Lengkap, Kustomisasi Slot Senjata, & Manajemen `Preset` (*Riskiest Path First*)
-- [ ] **E2-S1** `[P]` *(Depends: E1-S2)* **[Covers: FR-01, FR-04, RULE-01]** — Halaman katalog & detail lengkap untuk **Modules** *(6 subkategori)*, **Aircraft** *(5 subkategori)*, dan **Unmanned Vessels** lengkap dengan sakelar `UP` (Base vs Upgraded).
+- [x] **E2-S1** `[P]` *(Depends: E1-S2)* **[Covers: FR-01, FR-04, RULE-01]** — Halaman katalog & detail lengkap untuk **Modules** *(6 subkategori)*, **Aircraft** *(5 subkategori)*, dan **Unmanned Vessels** lengkap dengan sakelar `UP` (Base vs Upgraded) (Issue #7).
 - [ ] **E2-S2** `[P]` *(Depends: E1-S2)* **[Covers: FR-02]** — *Filter Drawer* kanan (Tier, Type, Rarity, dan atribut terkait) pada semua halaman katalog serta *Global Search* lintas kategori dari sidebar.
 - [ ] **E2-S3** *(Depends: E1-S3, E2-S1)* **[Covers: FR-05, RULE-03]** — Layar kustomisasi persenjataan kapal (`/ships/[slug]/customize`): penguncian permanen slot `LOCKED`, pemilihan item pengganti pada slot terbuka sesuai kategori slot, dan *toggle* opsional *"Filter sesuai Tier kapal"*.
 - [ ] **E2-S4** *(Depends: E2-S3)* **[Covers: FR-06, RULE-02, RULE-05]** — Tombol `Selesai` menuju halaman statistik hasil kustomisasi (`/ships/[slug]/custom`) dengan daftar *Modules* baru, kalkulasi dinamis *Maximum potential DPM & Burst damage (Sebelum & Sesudah Upgrade)*, serta tombol **`Simpan Kustomisasi`** di sebelah kiri **`Compare`**.

@@ -386,3 +386,494 @@ export function getShipDetailBySlug(
     slots,
   };
 }
+
+export interface ModuleSummary {
+  id: number;
+  slug: string;
+  name: string;
+  category: string;
+  subcategory: string;
+  rarity: string;
+  tier: string;
+  country: string;
+  target: string;
+  howToObtain: string;
+  imagePath: string;
+  dpmBase: number;
+  dpmMax: number;
+  burstBase: number;
+  burstMax: number;
+}
+
+export interface ModuleDetailRecord extends ModuleSummary {
+  controlType: string;
+  canTargetSurface: boolean;
+  canTargetAir: boolean;
+  canTargetUnderwater: boolean;
+  underwaterLaunch: string;
+  characteristics: Record<string, string>;
+  shop: Record<string, string>;
+  weapons: Array<Record<string, StatValuePair>>;
+}
+
+export interface AircraftSummary {
+  id: number;
+  slug: string;
+  name: string;
+  category: string;
+  rarity: string;
+  tier: string;
+  country: string;
+  howToObtain: string;
+  imagePath: string;
+  dpmBase: number;
+  dpmMax: number;
+  burstBase: number;
+  burstMax: number;
+}
+
+export interface AircraftDetailRecord extends AircraftSummary {
+  dpmSurfaceBase: number;
+  dpmSurfaceMax: number;
+  dpmAirBase: number;
+  dpmAirMax: number;
+  dpmUnderwaterBase: number;
+  dpmUnderwaterMax: number;
+  burstSurfaceBase: number;
+  burstSurfaceMax: number;
+  burstAirBase: number;
+  burstAirMax: number;
+  burstUnderwaterBase: number;
+  burstUnderwaterMax: number;
+  characteristics: Record<string, string>;
+  shop: Record<string, string>;
+  stats: Record<string, StatValuePair>;
+}
+
+export interface UuvSummary {
+  id: number;
+  slug: string;
+  name: string;
+  type: string;
+  rarity: string;
+  tier: string;
+  country: string;
+  howToObtain: string;
+  imagePath: string;
+  dpmBase: number;
+  dpmMax: number;
+  burstBase: number;
+  burstMax: number;
+}
+
+export interface UuvDetailRecord extends UuvSummary {
+  dpmSurfaceBase: number;
+  dpmSurfaceMax: number;
+  dpmAirBase: number;
+  dpmAirMax: number;
+  dpmUnderwaterBase: number;
+  dpmUnderwaterMax: number;
+  burstSurfaceBase: number;
+  burstSurfaceMax: number;
+  burstAirBase: number;
+  burstAirMax: number;
+  burstUnderwaterBase: number;
+  burstUnderwaterMax: number;
+  characteristics: Record<string, string>;
+  shop: Record<string, string>;
+  stats: Record<string, StatValuePair>;
+  slots: Array<{
+    slotOrder: number;
+    slotCategory: string;
+    itemKind: string;
+    count: number;
+    locked: boolean;
+    defaultItemSlug: string;
+    defaultItemName: string;
+    defaultItemRarity: string;
+  }>;
+}
+
+const ORDER_CLAUSE = `
+  ORDER BY
+    CASE tier WHEN 'III' THEN 1 WHEN 'II' THEN 2 WHEN 'I' THEN 3 ELSE 4 END,
+    CASE rarity WHEN 'Legendary' THEN 1 WHEN 'Epic' THEN 2 WHEN 'Rare' THEN 3 WHEN 'Enhanced' THEN 4 ELSE 5 END,
+    name ASC
+`;
+
+export function listModulesByCategory(
+  category: string,
+  client: DatabaseSync = getDefaultSqlite()
+): ModuleSummary[] {
+  ensureSeeded(client);
+  const rows = client
+    .prepare(
+      `SELECT id, slug, name, category, subcategory, rarity, tier, country, target, how_to_obtain,
+              image_path, dpm_base, dpm_max, burst_base, burst_max
+       FROM modules
+       WHERE category = ?
+       ${ORDER_CLAUSE}`
+    )
+    .all(category) as Array<{
+    id: number;
+    slug: string;
+    name: string;
+    category: string;
+    subcategory: string;
+    rarity: string;
+    tier: string;
+    country: string;
+    target: string;
+    how_to_obtain: string;
+    image_path: string;
+    dpm_base: number;
+    dpm_max: number;
+    burst_base: number;
+    burst_max: number;
+  }>;
+
+  return rows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    category: r.category,
+    subcategory: r.subcategory,
+    rarity: r.rarity,
+    tier: r.tier,
+    country: r.country,
+    target: r.target,
+    howToObtain: r.how_to_obtain,
+    imagePath: r.image_path,
+    dpmBase: r.dpm_base,
+    dpmMax: r.dpm_max,
+    burstBase: r.burst_base,
+    burstMax: r.burst_max,
+  }));
+}
+
+export function getModuleDetailBySlug(
+  category: string,
+  slug: string,
+  client: DatabaseSync = getDefaultSqlite()
+): ModuleDetailRecord | null {
+  ensureSeeded(client);
+  const r = client
+    .prepare(
+      `SELECT id, slug, name, category, subcategory, rarity, tier, country, control_type, target,
+              can_target_surface, can_target_air, can_target_underwater, underwater_launch,
+              how_to_obtain, image_path, dpm_base, dpm_max, burst_base, burst_max,
+              characteristics_json, shop_json, stats_json
+       FROM modules WHERE category = ? AND slug = ?`
+    )
+    .get(category, slug) as
+    | {
+        id: number;
+        slug: string;
+        name: string;
+        category: string;
+        subcategory: string;
+        rarity: string;
+        tier: string;
+        country: string;
+        control_type: string;
+        target: string;
+        can_target_surface: number;
+        can_target_air: number;
+        can_target_underwater: number;
+        underwater_launch: string;
+        how_to_obtain: string;
+        image_path: string;
+        dpm_base: number;
+        dpm_max: number;
+        burst_base: number;
+        burst_max: number;
+        characteristics_json: string;
+        shop_json: string;
+        stats_json: string;
+      }
+    | undefined;
+
+  if (!r) return null;
+  const parsedStats = JSON.parse(r.stats_json) as {
+    weapons?: Array<Record<string, StatValuePair>>;
+  };
+
+  return {
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    category: r.category,
+    subcategory: r.subcategory,
+    rarity: r.rarity,
+    tier: r.tier,
+    country: r.country,
+    controlType: r.control_type,
+    target: r.target,
+    canTargetSurface: r.can_target_surface === 1,
+    canTargetAir: r.can_target_air === 1,
+    canTargetUnderwater: r.can_target_underwater === 1,
+    underwaterLaunch: r.underwater_launch,
+    howToObtain: r.how_to_obtain,
+    imagePath: r.image_path,
+    dpmBase: r.dpm_base,
+    dpmMax: r.dpm_max,
+    burstBase: r.burst_base,
+    burstMax: r.burst_max,
+    characteristics: JSON.parse(r.characteristics_json),
+    shop: JSON.parse(r.shop_json),
+    weapons: parsedStats.weapons ?? [],
+  };
+}
+
+export function listAircraftByCategory(
+  category: string,
+  client: DatabaseSync = getDefaultSqlite()
+): AircraftSummary[] {
+  ensureSeeded(client);
+  const rows = client
+    .prepare(
+      `SELECT id, slug, name, category, rarity, tier, country, how_to_obtain,
+              image_path, dpm_base, dpm_max, burst_base, burst_max
+       FROM aircraft
+       WHERE category = ?
+       ${ORDER_CLAUSE}`
+    )
+    .all(category) as Array<{
+    id: number;
+    slug: string;
+    name: string;
+    category: string;
+    rarity: string;
+    tier: string;
+    country: string;
+    how_to_obtain: string;
+    image_path: string;
+    dpm_base: number;
+    dpm_max: number;
+    burst_base: number;
+    burst_max: number;
+  }>;
+
+  return rows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    category: r.category,
+    rarity: r.rarity,
+    tier: r.tier,
+    country: r.country,
+    howToObtain: r.how_to_obtain,
+    imagePath: r.image_path,
+    dpmBase: r.dpm_base,
+    dpmMax: r.dpm_max,
+    burstBase: r.burst_base,
+    burstMax: r.burst_max,
+  }));
+}
+
+export function getAircraftDetailBySlug(
+  category: string,
+  slug: string,
+  client: DatabaseSync = getDefaultSqlite()
+): AircraftDetailRecord | null {
+  ensureSeeded(client);
+  const r = client
+    .prepare(
+      `SELECT id, slug, name, category, rarity, tier, country, how_to_obtain, image_path,
+              dpm_base, dpm_max, dpm_surface_base, dpm_surface_max, dpm_air_base, dpm_air_max,
+              dpm_underwater_base, dpm_underwater_max,
+              burst_base, burst_max, burst_surface_base, burst_surface_max,
+              burst_air_base, burst_air_max, burst_underwater_base, burst_underwater_max,
+              characteristics_json, shop_json, stats_json
+       FROM aircraft WHERE category = ? AND slug = ?`
+    )
+    .get(category, slug) as
+    | {
+        id: number;
+        slug: string;
+        name: string;
+        category: string;
+        rarity: string;
+        tier: string;
+        country: string;
+        how_to_obtain: string;
+        image_path: string;
+        dpm_base: number;
+        dpm_max: number;
+        dpm_surface_base: number;
+        dpm_surface_max: number;
+        dpm_air_base: number;
+        dpm_air_max: number;
+        dpm_underwater_base: number;
+        dpm_underwater_max: number;
+        burst_base: number;
+        burst_max: number;
+        burst_surface_base: number;
+        burst_surface_max: number;
+        burst_air_base: number;
+        burst_air_max: number;
+        burst_underwater_base: number;
+        burst_underwater_max: number;
+        characteristics_json: string;
+        shop_json: string;
+        stats_json: string;
+      }
+    | undefined;
+
+  if (!r) return null;
+  return {
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    category: r.category,
+    rarity: r.rarity,
+    tier: r.tier,
+    country: r.country,
+    howToObtain: r.how_to_obtain,
+    imagePath: r.image_path,
+    dpmBase: r.dpm_base,
+    dpmMax: r.dpm_max,
+    dpmSurfaceBase: r.dpm_surface_base,
+    dpmSurfaceMax: r.dpm_surface_max,
+    dpmAirBase: r.dpm_air_base,
+    dpmAirMax: r.dpm_air_max,
+    dpmUnderwaterBase: r.dpm_underwater_base,
+    dpmUnderwaterMax: r.dpm_underwater_max,
+    burstBase: r.burst_base,
+    burstMax: r.burst_max,
+    burstSurfaceBase: r.burst_surface_base,
+    burstSurfaceMax: r.burst_surface_max,
+    burstAirBase: r.burst_air_base,
+    burstAirMax: r.burst_air_max,
+    burstUnderwaterBase: r.burst_underwater_base,
+    burstUnderwaterMax: r.burst_underwater_max,
+    characteristics: JSON.parse(r.characteristics_json),
+    shop: JSON.parse(r.shop_json),
+    stats: JSON.parse(r.stats_json),
+  };
+}
+
+export function listUuvs(client: DatabaseSync = getDefaultSqlite()): UuvSummary[] {
+  ensureSeeded(client);
+  const rows = client
+    .prepare(
+      `SELECT id, slug, name, type, rarity, tier, country, how_to_obtain,
+              image_path, dpm_base, dpm_max, burst_base, burst_max
+       FROM uuvs
+       ${ORDER_CLAUSE}`
+    )
+    .all() as Array<{
+    id: number;
+    slug: string;
+    name: string;
+    type: string;
+    rarity: string;
+    tier: string;
+    country: string;
+    how_to_obtain: string;
+    image_path: string;
+    dpm_base: number;
+    dpm_max: number;
+    burst_base: number;
+    burst_max: number;
+  }>;
+
+  return rows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    type: r.type,
+    rarity: r.rarity,
+    tier: r.tier,
+    country: r.country,
+    howToObtain: r.how_to_obtain,
+    imagePath: r.image_path,
+    dpmBase: r.dpm_base,
+    dpmMax: r.dpm_max,
+    burstBase: r.burst_base,
+    burstMax: r.burst_max,
+  }));
+}
+
+export function getUuvDetailBySlug(
+  slug: string,
+  client: DatabaseSync = getDefaultSqlite()
+): UuvDetailRecord | null {
+  ensureSeeded(client);
+  const r = client
+    .prepare(
+      `SELECT id, slug, name, type, rarity, tier, country, how_to_obtain, image_path,
+              dpm_base, dpm_max, dpm_surface_base, dpm_surface_max, dpm_air_base, dpm_air_max,
+              dpm_underwater_base, dpm_underwater_max,
+              burst_base, burst_max, burst_surface_base, burst_surface_max,
+              burst_air_base, burst_air_max, burst_underwater_base, burst_underwater_max,
+              characteristics_json, shop_json, stats_json, slots_json
+       FROM uuvs WHERE slug = ?`
+    )
+    .get(slug) as
+    | {
+        id: number;
+        slug: string;
+        name: string;
+        type: string;
+        rarity: string;
+        tier: string;
+        country: string;
+        how_to_obtain: string;
+        image_path: string;
+        dpm_base: number;
+        dpm_max: number;
+        dpm_surface_base: number;
+        dpm_surface_max: number;
+        dpm_air_base: number;
+        dpm_air_max: number;
+        dpm_underwater_base: number;
+        dpm_underwater_max: number;
+        burst_base: number;
+        burst_max: number;
+        burst_surface_base: number;
+        burst_surface_max: number;
+        burst_air_base: number;
+        burst_air_max: number;
+        burst_underwater_base: number;
+        burst_underwater_max: number;
+        characteristics_json: string;
+        shop_json: string;
+        stats_json: string;
+        slots_json: string;
+      }
+    | undefined;
+
+  if (!r) return null;
+  return {
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    type: r.type,
+    rarity: r.rarity,
+    tier: r.tier,
+    country: r.country,
+    howToObtain: r.how_to_obtain,
+    imagePath: r.image_path,
+    dpmBase: r.dpm_base,
+    dpmMax: r.dpm_max,
+    dpmSurfaceBase: r.dpm_surface_base,
+    dpmSurfaceMax: r.dpm_surface_max,
+    dpmAirBase: r.dpm_air_base,
+    dpmAirMax: r.dpm_air_max,
+    dpmUnderwaterBase: r.dpm_underwater_base,
+    dpmUnderwaterMax: r.dpm_underwater_max,
+    burstBase: r.burst_base,
+    burstMax: r.burst_max,
+    burstSurfaceBase: r.burst_surface_base,
+    burstSurfaceMax: r.burst_surface_max,
+    burstAirBase: r.burst_air_base,
+    burstAirMax: r.burst_air_max,
+    burstUnderwaterBase: r.burst_underwater_base,
+    burstUnderwaterMax: r.burst_underwater_max,
+    characteristics: JSON.parse(r.characteristics_json),
+    shop: JSON.parse(r.shop_json),
+    stats: JSON.parse(r.stats_json),
+    slots: JSON.parse(r.slots_json),
+  };
+}
