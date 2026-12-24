@@ -1,13 +1,42 @@
 import type { DatabaseSync } from "node:sqlite";
-import { sqlite as defaultSqlite } from "@/db";
+import { getDefaultSqlite } from "@/db";
 import { ensureSeeded } from "@/db/seed";
 import {
   NAV_MODULE_CATEGORIES,
   NAV_AIRCRAFT_CATEGORIES,
   getRarityColor,
 } from "./nav-config";
+import type { ResolvedSlot, SlotItemKind } from "./combat-stats";
 
 export { NAV_MODULE_CATEGORIES, NAV_AIRCRAFT_CATEGORIES, getRarityColor };
+
+export interface StatValuePair {
+  base?: number | string | null;
+  max?: number | string | null;
+  unit?: string | null;
+}
+
+export interface ShipRecord {
+  id: number;
+  slug: string;
+  name: string;
+  description: string;
+  type: string;
+  rarity: string;
+  tier: string;
+  country: string;
+  bonus: string;
+  howToObtain: string;
+  imagePath: string;
+  characteristics: Record<string, string>;
+  shop: Record<string, string>;
+  stats: Record<string, StatValuePair>;
+}
+
+export interface ShipDetailData {
+  ship: ShipRecord;
+  slots: ResolvedSlot[];
+}
 
 export interface ShipSummary {
   id: number;
@@ -21,7 +50,7 @@ export interface ShipSummary {
   imagePath: string;
 }
 
-export function listShips(client: DatabaseSync = defaultSqlite): ShipSummary[] {
+export function listShips(client: DatabaseSync = getDefaultSqlite()): ShipSummary[] {
   ensureSeeded(client);
   const rows = client
     .prepare(
@@ -55,4 +84,305 @@ export function listShips(client: DatabaseSync = defaultSqlite): ShipSummary[] {
     howToObtain: r.how_to_obtain,
     imagePath: r.image_path,
   }));
+}
+
+export function resolveSlotItems(
+  slotRows: Array<{
+    id: number;
+    slot_order: number;
+    slot_category: string;
+    item_kind: string;
+    count: number;
+    locked: number;
+    default_item_slug: string;
+    default_item_name: string;
+    default_item_rarity: string;
+  }>,
+  overrides: Map<number, { itemSlug: string; itemKind: SlotItemKind }> = new Map(),
+  client: DatabaseSync = getDefaultSqlite()
+): ResolvedSlot[] {
+  const selectModule = client.prepare(
+    `SELECT slug, name, category, rarity, image_path, dpm_base, dpm_max, burst_base, burst_max,
+            can_target_surface, can_target_air, can_target_underwater
+     FROM modules WHERE slug = ?`
+  );
+  const selectAircraft = client.prepare(
+    `SELECT slug, name, category, rarity, image_path,
+            dpm_base, dpm_max, dpm_surface_base, dpm_surface_max, dpm_air_base, dpm_air_max,
+            dpm_underwater_base, dpm_underwater_max,
+            burst_base, burst_max, burst_surface_base, burst_surface_max,
+            burst_air_base, burst_air_max, burst_underwater_base, burst_underwater_max
+     FROM aircraft WHERE slug = ?`
+  );
+  const selectUuv = client.prepare(
+    `SELECT slug, name, rarity, image_path,
+            dpm_base, dpm_max, dpm_surface_base, dpm_surface_max, dpm_air_base, dpm_air_max,
+            dpm_underwater_base, dpm_underwater_max,
+            burst_base, burst_max, burst_surface_base, burst_surface_max,
+            burst_air_base, burst_air_max, burst_underwater_base, burst_underwater_max
+     FROM uuvs WHERE slug = ?`
+  );
+
+  return slotRows.map((row) => {
+    const locked = row.locked === 1;
+    const override = !locked ? overrides.get(row.id) : undefined;
+    const itemSlug = override?.itemSlug ?? row.default_item_slug;
+    const itemKind = (override?.itemKind ?? row.item_kind) as SlotItemKind;
+
+    if (itemKind === "module") {
+      const m = selectModule.get(itemSlug) as
+        | {
+            slug: string;
+            name: string;
+            category: string;
+            rarity: string;
+            image_path: string;
+            dpm_base: number;
+            dpm_max: number;
+            burst_base: number;
+            burst_max: number;
+            can_target_surface: number;
+            can_target_air: number;
+            can_target_underwater: number;
+          }
+        | undefined;
+      if (m) {
+        return {
+          id: row.id,
+          slotOrder: row.slot_order,
+          slotCategory: row.slot_category,
+          itemKind: "module",
+          count: row.count,
+          locked,
+          itemSlug: m.slug,
+          itemName: m.name,
+          itemRarity: m.rarity,
+          imagePath: m.image_path,
+          dpmBase: m.dpm_base,
+          dpmMax: m.dpm_max,
+          burstBase: m.burst_base,
+          burstMax: m.burst_max,
+          canTargetSurface: m.can_target_surface === 1,
+          canTargetAir: m.can_target_air === 1,
+          canTargetUnderwater: m.can_target_underwater === 1,
+        };
+      }
+    }
+
+    if (itemKind === "aircraft") {
+      const a = selectAircraft.get(itemSlug) as
+        | {
+            slug: string;
+            name: string;
+            category: string;
+            rarity: string;
+            image_path: string;
+            dpm_base: number;
+            dpm_max: number;
+            dpm_surface_base: number;
+            dpm_surface_max: number;
+            dpm_air_base: number;
+            dpm_air_max: number;
+            dpm_underwater_base: number;
+            dpm_underwater_max: number;
+            burst_base: number;
+            burst_max: number;
+            burst_surface_base: number;
+            burst_surface_max: number;
+            burst_air_base: number;
+            burst_air_max: number;
+            burst_underwater_base: number;
+            burst_underwater_max: number;
+          }
+        | undefined;
+      if (a) {
+        return {
+          id: row.id,
+          slotOrder: row.slot_order,
+          slotCategory: row.slot_category,
+          itemKind: "aircraft",
+          count: row.count,
+          locked,
+          itemSlug: a.slug,
+          itemName: a.name,
+          itemRarity: a.rarity,
+          imagePath: a.image_path,
+          dpmBase: a.dpm_base,
+          dpmMax: a.dpm_max,
+          burstBase: a.burst_base,
+          burstMax: a.burst_max,
+          canTargetSurface: a.dpm_surface_base > 0 || a.burst_surface_base > 0,
+          canTargetAir: a.dpm_air_base > 0 || a.burst_air_base > 0,
+          canTargetUnderwater: a.dpm_underwater_base > 0 || a.burst_underwater_base > 0,
+          dpmSurfaceBase: a.dpm_surface_base,
+          dpmSurfaceMax: a.dpm_surface_max,
+          dpmAirBase: a.dpm_air_base,
+          dpmAirMax: a.dpm_air_max,
+          dpmUnderwaterBase: a.dpm_underwater_base,
+          dpmUnderwaterMax: a.dpm_underwater_max,
+          burstSurfaceBase: a.burst_surface_base,
+          burstSurfaceMax: a.burst_surface_max,
+          burstAirBase: a.burst_air_base,
+          burstAirMax: a.burst_air_max,
+          burstUnderwaterBase: a.burst_underwater_base,
+          burstUnderwaterMax: a.burst_underwater_max,
+        };
+      }
+    }
+
+    if (itemKind === "uuv") {
+      const u = selectUuv.get(itemSlug) as
+        | {
+            slug: string;
+            name: string;
+            rarity: string;
+            image_path: string;
+            dpm_base: number;
+            dpm_max: number;
+            dpm_surface_base: number;
+            dpm_surface_max: number;
+            dpm_air_base: number;
+            dpm_air_max: number;
+            dpm_underwater_base: number;
+            dpm_underwater_max: number;
+            burst_base: number;
+            burst_max: number;
+            burst_surface_base: number;
+            burst_surface_max: number;
+            burst_air_base: number;
+            burst_air_max: number;
+            burst_underwater_base: number;
+            burst_underwater_max: number;
+          }
+        | undefined;
+      if (u) {
+        return {
+          id: row.id,
+          slotOrder: row.slot_order,
+          slotCategory: row.slot_category,
+          itemKind: "uuv",
+          count: row.count,
+          locked,
+          itemSlug: u.slug,
+          itemName: u.name,
+          itemRarity: u.rarity,
+          imagePath: u.image_path,
+          dpmBase: u.dpm_base,
+          dpmMax: u.dpm_max,
+          burstBase: u.burst_base,
+          burstMax: u.burst_max,
+          canTargetSurface: u.dpm_surface_base > 0 || u.burst_surface_base > 0,
+          canTargetAir: u.dpm_air_base > 0 || u.burst_air_base > 0,
+          canTargetUnderwater: u.dpm_underwater_base > 0 || u.burst_underwater_base > 0,
+          dpmSurfaceBase: u.dpm_surface_base,
+          dpmSurfaceMax: u.dpm_surface_max,
+          dpmAirBase: u.dpm_air_base,
+          dpmAirMax: u.dpm_air_max,
+          dpmUnderwaterBase: u.dpm_underwater_base,
+          dpmUnderwaterMax: u.dpm_underwater_max,
+          burstSurfaceBase: u.burst_surface_base,
+          burstSurfaceMax: u.burst_surface_max,
+          burstAirBase: u.burst_air_base,
+          burstAirMax: u.burst_air_max,
+          burstUnderwaterBase: u.burst_underwater_base,
+          burstUnderwaterMax: u.burst_underwater_max,
+        };
+      }
+    }
+
+    return {
+      id: row.id,
+      slotOrder: row.slot_order,
+      slotCategory: row.slot_category,
+      itemKind,
+      count: row.count,
+      locked,
+      itemSlug,
+      itemName: row.default_item_name,
+      itemRarity: row.default_item_rarity,
+      imagePath: `/assets/${itemKind === "uuv" ? "uuvs" : itemKind === "aircraft" ? "aircraft" : "modules"}/${itemSlug}.png`,
+      dpmBase: 0,
+      dpmMax: 0,
+      burstBase: 0,
+      burstMax: 0,
+      canTargetSurface: false,
+      canTargetAir: false,
+      canTargetUnderwater: false,
+    };
+  });
+}
+
+export function getShipDetailBySlug(
+  slug: string,
+  client: DatabaseSync = getDefaultSqlite()
+): ShipDetailData | null {
+  ensureSeeded(client);
+  const shipRow = client
+    .prepare(
+      `SELECT id, slug, name, description, type, rarity, tier, country, bonus, how_to_obtain,
+              image_path, characteristics_json, shop_json, stats_json
+       FROM ships WHERE slug = ?`
+    )
+    .get(slug) as
+    | {
+        id: number;
+        slug: string;
+        name: string;
+        description: string;
+        type: string;
+        rarity: string;
+        tier: string;
+        country: string;
+        bonus: string;
+        how_to_obtain: string;
+        image_path: string;
+        characteristics_json: string;
+        shop_json: string;
+        stats_json: string;
+      }
+    | undefined;
+
+  if (!shipRow) return null;
+
+  const slotRows = client
+    .prepare(
+      `SELECT id, slot_order, slot_category, item_kind, count, locked,
+              default_item_slug, default_item_name, default_item_rarity
+       FROM ship_slots
+       WHERE ship_id = ?
+       ORDER BY slot_order ASC`
+    )
+    .all(shipRow.id) as Array<{
+    id: number;
+    slot_order: number;
+    slot_category: string;
+    item_kind: string;
+    count: number;
+    locked: number;
+    default_item_slug: string;
+    default_item_name: string;
+    default_item_rarity: string;
+  }>;
+
+  const slots = resolveSlotItems(slotRows, new Map(), client);
+
+  return {
+    ship: {
+      id: shipRow.id,
+      slug: shipRow.slug,
+      name: shipRow.name,
+      description: shipRow.description,
+      type: shipRow.type,
+      rarity: shipRow.rarity,
+      tier: shipRow.tier,
+      country: shipRow.country,
+      bonus: shipRow.bonus,
+      howToObtain: shipRow.how_to_obtain,
+      imagePath: shipRow.image_path,
+      characteristics: JSON.parse(shipRow.characteristics_json),
+      shop: JSON.parse(shipRow.shop_json),
+      stats: JSON.parse(shipRow.stats_json),
+    },
+    slots,
+  };
 }

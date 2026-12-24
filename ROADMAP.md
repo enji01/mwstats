@@ -19,7 +19,7 @@
 
 - [x] **E1-S1** *(Blocking Prerequisite)* **[Covers: FR-01, RULE-01, RULE-06]** — Skema database SQLite serta ekstraksi & *seeding* dataset awal akurat dari `mwstats.info` (*Ships, 6 subkategori Modules, 5 subkategori Aircraft, Unmanned Vessels,* dan definisi slot *LOCKED* vs terbuka + nilai *Base & Upgraded*) (Issue #1).
 - [x] **E1-S2** *(Depends: E1-S1)* **[Covers: FR-01, RULE-06, RULE-07]** — Shell UI *Dark Tactical Naval* 1:1 (sidebar gelap tetap dengan menu `Search`, `Ships`, `Modules`, `Aircraft`, `Unmanned Vessels`, `Preset`) dan halaman katalog `/ships` (grid 3 kolom + gambar render lokal) (Issue #3).
-- [ ] **E1-S3** *(Depends: E1-S2)* **[Covers: FR-03, RULE-02, RULE-05]** — Halaman detail kapal default (`/ships/[slug]`), engine kalkulasi **Maximum Potential DPM & Burst Damage** (*Sebelum & Sesudah Upgrade* + pecahan *surface/air/underwater*), grid *Modules* (*LOCKED* vs terbuka), dan tombol `Kustomisasi` di sebelah kiri `Compare`.
+- [x] **E1-S3** *(Depends: E1-S2)* **[Covers: FR-03, RULE-02, RULE-05]** — Halaman detail kapal default (`/ships/[slug]`), engine kalkulasi **Maximum Potential DPM & Burst Damage** (*Sebelum & Sesudah Upgrade* + pecahan *surface/air/underwater*), grid *Modules* (*LOCKED* vs terbuka), dan tombol `Kustomisasi` di sebelah kiri `Compare` (Issue #5).
 - **🏁 Checkpoint Demo Epik 1:** Aplikasi berjalan di `localhost`, seluruh kapal tampil akurat di `/ships`, dan halaman detail kapal menampilkan statistik *Base/Upgraded*, *DPM & Burst Damage*, serta slot *LOCKED* vs terbuka.
 
 ---

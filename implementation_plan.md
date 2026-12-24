@@ -1,5 +1,4 @@
-# [TECH SPEC] [FEAT] Issue #3: E1-S2 Shell UI Dark Tactical Naval 1:1 & Halaman Katalog /ships
-- **Target GitHub Issue:** #3
-- **Branch Terkait:** `feature/issue-3-dark-shell-ships-catalog`
-- **Traceability (`PRD.md`):** `[Covers: FR-01, RULE-06, RULE-07]`
-- **Arsip Permanen:** `docs/specs/issue-03-feat-dark-shell-ships-catalog.md`
+# [TECH SPEC] [FEAT] Issue #5: E1-S3 Halaman Detail Kapal Default & Engine Hitung DPM + Burst
+- **Target GitHub Issue:** #5
+- **Branch Terkait:** `feature/issue-5-ship-detail-dpm-burst`
+- **Arsip Permanen:** `docs/specs/issue-05-feat-ship-detail-dpm-burst.md`

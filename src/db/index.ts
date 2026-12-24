@@ -5,26 +5,30 @@ import path from "node:path";
 import * as schema from "./schema";
 import { ensureSeeded } from "./seed";
 
-const dbDir = path.join(process.cwd(), "data");
-if (!fs.existsSync(dbDir)) {
-  fs.mkdirSync(dbDir, { recursive: true });
-}
-
-const dbPath = path.join(dbDir, "mwstats.db");
-
 const globalForSqlite = globalThis as unknown as {
   mwstatsSqlite?: DatabaseSync;
   mwstatsSeeded?: boolean;
 };
 
-export const sqlite = globalForSqlite.mwstatsSqlite ?? new DatabaseSync(dbPath);
-if (process.env.NODE_ENV !== "production") {
-  globalForSqlite.mwstatsSqlite = sqlite;
-}
+export function getDefaultSqlite(): DatabaseSync {
+  if (!globalForSqlite.mwstatsSqlite) {
+    const dbDir = path.join(process.cwd(), "data");
+    if (!fs.existsSync(dbDir)) {
+      fs.mkdirSync(dbDir, { recursive: true });
+    }
+    const dbPath = path.join(dbDir, "mwstats.db");
+    const client = new DatabaseSync(dbPath);
+    client.exec("PRAGMA busy_timeout = 5000;");
+    client.exec("PRAGMA journal_mode = WAL;");
+    globalForSqlite.mwstatsSqlite = client;
+  }
 
-if (!globalForSqlite.mwstatsSeeded) {
-  ensureSeeded(sqlite);
-  globalForSqlite.mwstatsSeeded = true;
+  if (!globalForSqlite.mwstatsSeeded) {
+    ensureSeeded(globalForSqlite.mwstatsSqlite);
+    globalForSqlite.mwstatsSeeded = true;
+  }
+
+  return globalForSqlite.mwstatsSqlite;
 }
 
 export function createDrizzleFromSqlite(client: DatabaseSync) {
@@ -52,4 +56,6 @@ export function createDrizzleFromSqlite(client: DatabaseSync) {
   );
 }
 
-export const db = createDrizzleFromSqlite(sqlite);
+export function getDb() {
+  return createDrizzleFromSqlite(getDefaultSqlite());
+}
