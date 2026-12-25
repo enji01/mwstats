@@ -1,3 +1,10 @@
+function ensureColumn(sqlite, tableName, columnName, definition) {
+  const cols = sqlite.prepare(`PRAGMA table_info(${tableName})`).all();
+  if (!cols.some((c) => c.name === columnName)) {
+    sqlite.exec(`ALTER TABLE ${tableName} ADD COLUMN ${columnName} ${definition};`);
+  }
+}
+
 /**
  * Membuat seluruh tabel SQLite dan indeks secara idempoten.
  * Dipanggil otomatis saat aplikasi atau tes dijalankan agar fresh clone langsung siap pakai.
@@ -20,6 +27,7 @@ export function initializeSchema(sqlite) {
       bonus TEXT NOT NULL DEFAULT '',
       how_to_obtain TEXT NOT NULL DEFAULT '',
       image_path TEXT NOT NULL,
+      release_order INTEGER NOT NULL DEFAULT 999999,
       characteristics_json TEXT NOT NULL,
       shop_json TEXT NOT NULL,
       stats_json TEXT NOT NULL
@@ -29,6 +37,7 @@ export function initializeSchema(sqlite) {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       slug TEXT NOT NULL UNIQUE,
       name TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
       category TEXT NOT NULL,
       subcategory TEXT NOT NULL DEFAULT '',
       rarity TEXT NOT NULL,
@@ -42,6 +51,8 @@ export function initializeSchema(sqlite) {
       underwater_launch TEXT NOT NULL DEFAULT 'No',
       how_to_obtain TEXT NOT NULL DEFAULT '',
       image_path TEXT NOT NULL,
+      release_order INTEGER NOT NULL DEFAULT 999999,
+      is_locked_only INTEGER NOT NULL DEFAULT 0,
       dpm_base REAL NOT NULL DEFAULT 0,
       dpm_max REAL NOT NULL DEFAULT 0,
       burst_base REAL NOT NULL DEFAULT 0,
@@ -55,12 +66,15 @@ export function initializeSchema(sqlite) {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       slug TEXT NOT NULL UNIQUE,
       name TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
       category TEXT NOT NULL,
       rarity TEXT NOT NULL,
       tier TEXT NOT NULL,
       country TEXT NOT NULL DEFAULT '',
       how_to_obtain TEXT NOT NULL DEFAULT '',
       image_path TEXT NOT NULL,
+      release_order INTEGER NOT NULL DEFAULT 999999,
+      is_locked_only INTEGER NOT NULL DEFAULT 0,
       dpm_base REAL NOT NULL DEFAULT 0,
       dpm_max REAL NOT NULL DEFAULT 0,
       dpm_surface_base REAL NOT NULL DEFAULT 0,
@@ -87,12 +101,15 @@ export function initializeSchema(sqlite) {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       slug TEXT NOT NULL UNIQUE,
       name TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
       type TEXT NOT NULL,
       rarity TEXT NOT NULL,
       tier TEXT NOT NULL,
       country TEXT NOT NULL DEFAULT '',
       how_to_obtain TEXT NOT NULL DEFAULT '',
       image_path TEXT NOT NULL,
+      release_order INTEGER NOT NULL DEFAULT 999999,
+      is_locked_only INTEGER NOT NULL DEFAULT 0,
       dpm_base REAL NOT NULL DEFAULT 0,
       dpm_max REAL NOT NULL DEFAULT 0,
       dpm_surface_base REAL NOT NULL DEFAULT 0,
@@ -152,4 +169,11 @@ export function initializeSchema(sqlite) {
     CREATE INDEX IF NOT EXISTS idx_ship_slots_ship_id ON ship_slots(ship_id);
     CREATE INDEX IF NOT EXISTS idx_preset_slots_preset_id ON preset_slots(preset_id);
   `);
+
+  ensureColumn(sqlite, "ships", "release_order", "INTEGER NOT NULL DEFAULT 999999");
+  for (const tbl of ["modules", "aircraft", "uuvs"]) {
+    ensureColumn(sqlite, tbl, "description", "TEXT NOT NULL DEFAULT ''");
+    ensureColumn(sqlite, tbl, "release_order", "INTEGER NOT NULL DEFAULT 999999");
+    ensureColumn(sqlite, tbl, "is_locked_only", "INTEGER NOT NULL DEFAULT 0");
+  }
 }

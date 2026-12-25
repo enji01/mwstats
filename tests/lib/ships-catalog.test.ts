@@ -15,6 +15,7 @@ describe("E1-S2 Ships Catalog Queries & Navigation Constants", () => {
 
     const ships = listShips(sqlite);
     expect(ships.length).toBe(257);
+    expect(ships[0].name).toBe("ROKS BULGASARI (BBG-01)");
     expect(ships[0]).toMatchObject({
       slug: expect.any(String),
       name: expect.any(String),

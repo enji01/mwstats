@@ -95,6 +95,11 @@ export function ModuleDetailView({ mod }: { mod: ModuleDetailRecord }) {
             <p className="mt-1 text-sm text-zinc-400">
               <span style={{ color: rarityColor }}>{mod.rarity}</span> · {mod.subcategory || categoryLabel} · Tier {mod.tier}
             </p>
+            {mod.description ? (
+              <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+                {mod.description}
+              </p>
+            ) : null}
           </div>
         </div>
 

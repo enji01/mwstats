@@ -37,6 +37,11 @@ describe("E2-S3 Ship Weapon Customization Rules", () => {
 
     const missileCandidates = listSlotCandidates("missile-battery", "module", sqlite);
     expect(missileCandidates.length).toBeGreaterThan(10);
+    expect(missileCandidates.some((c) => c.slug === "3m22-zircon-cc465srl")).toBe(false);
+    expect(missileCandidates.some((c) => c.slug === "3m22-zircon-1chft8te")).toBe(true);
+
+    const cannonCandidates = listSlotCandidates("cannon", "module", sqlite);
+    expect(cannonCandidates.some((c) => c.slug === "k-406l50-406-mm-ct239q3l")).toBe(false);
     const lrashm = missileCandidates.find((c) => c.slug === "lrashm-3ufwf8kh")!;
 
     const candidateLookup = new Map<string, SlotCandidateItem>();

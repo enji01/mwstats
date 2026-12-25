@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { EntityImage } from "./EntityImage";
 import { getRarityColor } from "@/lib/nav-config";
 import { formatStatNumber } from "@/lib/combat-stats";
@@ -17,6 +18,8 @@ export function PresetsListClient({
   savedPresetId,
   wasDeleted = false,
 }: PresetsListClientProps) {
+  const [upgraded, setUpgraded] = useState(false);
+
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -27,12 +30,29 @@ export function PresetsListClient({
           </p>
         </div>
 
-        <Link
-          href="/ships"
-          className="rounded bg-accent-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
-        >
-          Buat Preset Baru
-        </Link>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={upgraded}
+            aria-label="Toggle preset list upgrade"
+            onClick={() => setUpgraded((prev) => !prev)}
+            className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+              upgraded
+                ? "border-accent-upgrade bg-accent-upgrade/20 text-accent-upgrade"
+                : "border-naval-border-strong bg-naval-surface text-zinc-300"
+            }`}
+          >
+            UP {upgraded ? "ON" : "OFF"}
+          </button>
+
+          <Link
+            href="/ships"
+            className="rounded bg-accent-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+          >
+            Buat Preset Baru
+          </Link>
+        </div>
       </div>
 
       {savedPresetId ? (
@@ -115,20 +135,26 @@ export function PresetsListClient({
                   <div className="mt-4 space-y-2 border-t border-naval-border pt-3 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="text-zinc-400">Potential DPM</span>
-                      <span className="tabular-nums font-semibold text-zinc-100">
-                        {formatStatNumber(preset.dpmBaseTotal)} &rarr;{" "}
-                        <span className="text-accent-upgrade">
-                          {formatStatNumber(preset.dpmMaxTotal)}
-                        </span>
+                      <span
+                        className={`tabular-nums font-semibold ${
+                          upgraded ? "text-accent-upgrade" : "text-zinc-100"
+                        }`}
+                      >
+                        {formatStatNumber(
+                          upgraded ? preset.dpmMaxTotal : preset.dpmBaseTotal
+                        )}
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-zinc-400">Burst Damage</span>
-                      <span className="tabular-nums font-semibold text-zinc-100">
-                        {formatStatNumber(preset.burstBaseTotal)} &rarr;{" "}
-                        <span className="text-accent-upgrade">
-                          {formatStatNumber(preset.burstMaxTotal)}
-                        </span>
+                      <span
+                        className={`tabular-nums font-semibold ${
+                          upgraded ? "text-accent-upgrade" : "text-zinc-100"
+                        }`}
+                      >
+                        {formatStatNumber(
+                          upgraded ? preset.burstMaxTotal : preset.burstBaseTotal
+                        )}
                       </span>
                     </div>
                     <div className="pt-2">
