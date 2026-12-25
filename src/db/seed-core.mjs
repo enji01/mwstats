@@ -32,8 +32,8 @@ export function seedCatalog(sqlite, dataset) {
     sqlite.exec("DELETE FROM uuvs;");
 
     const insertShip = sqlite.prepare(`
-      INSERT INTO ships (slug, name, description, type, rarity, tier, country, bonus, how_to_obtain, image_path, characteristics_json, shop_json, stats_json)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO ships (slug, name, description, type, rarity, tier, country, bonus, how_to_obtain, image_path, release_order, characteristics_json, shop_json, stats_json)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
     const insertSlot = sqlite.prepare(`
@@ -53,6 +53,7 @@ export function seedCatalog(sqlite, dataset) {
         ship.bonus ?? "",
         ship.howToObtain ?? "",
         ship.imagePath,
+        ship.releaseOrder ?? 999999,
         JSON.stringify(ship.characteristics ?? {}),
         JSON.stringify(ship.shop ?? {}),
         JSON.stringify(ship.stats ?? {})
@@ -75,17 +76,18 @@ export function seedCatalog(sqlite, dataset) {
 
     const insertModule = sqlite.prepare(`
       INSERT INTO modules (
-        slug, name, category, subcategory, rarity, tier, country, control_type, target,
+        slug, name, description, category, subcategory, rarity, tier, country, control_type, target,
         can_target_surface, can_target_air, can_target_underwater, underwater_launch,
-        how_to_obtain, image_path, dpm_base, dpm_max, burst_base, burst_max,
+        how_to_obtain, image_path, release_order, is_locked_only, dpm_base, dpm_max, burst_base, burst_max,
         characteristics_json, shop_json, stats_json
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
     for (const mod of dataset.modules) {
       insertModule.run(
         mod.slug,
         mod.name,
+        mod.description ?? "",
         mod.category,
         mod.subcategory ?? "",
         mod.rarity,
@@ -99,6 +101,8 @@ export function seedCatalog(sqlite, dataset) {
         mod.underwaterLaunch ?? "No",
         mod.howToObtain ?? "",
         mod.imagePath,
+        mod.releaseOrder ?? 999999,
+        mod.isLockedOnly ? 1 : 0,
         mod.dpmBase ?? 0,
         mod.dpmMax ?? 0,
         mod.burstBase ?? 0,
@@ -111,25 +115,28 @@ export function seedCatalog(sqlite, dataset) {
 
     const insertAircraft = sqlite.prepare(`
       INSERT INTO aircraft (
-        slug, name, category, rarity, tier, country, how_to_obtain, image_path,
+        slug, name, description, category, rarity, tier, country, how_to_obtain, image_path, release_order, is_locked_only,
         dpm_base, dpm_max, dpm_surface_base, dpm_surface_max, dpm_air_base, dpm_air_max,
         dpm_underwater_base, dpm_underwater_max,
         burst_base, burst_max, burst_surface_base, burst_surface_max,
         burst_air_base, burst_air_max, burst_underwater_base, burst_underwater_max,
         characteristics_json, shop_json, stats_json, weapons_json
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
     for (const air of dataset.aircraft) {
       insertAircraft.run(
         air.slug,
         air.name,
+        air.description ?? "",
         air.category,
         air.rarity,
         air.tier,
         air.country ?? "",
         air.howToObtain ?? "",
         air.imagePath,
+        air.releaseOrder ?? 999999,
+        air.isLockedOnly ? 1 : 0,
         air.dpmBase ?? 0,
         air.dpmMax ?? 0,
         air.dpmSurfaceBase ?? 0,
@@ -155,25 +162,28 @@ export function seedCatalog(sqlite, dataset) {
 
     const insertUuv = sqlite.prepare(`
       INSERT INTO uuvs (
-        slug, name, type, rarity, tier, country, how_to_obtain, image_path,
+        slug, name, description, type, rarity, tier, country, how_to_obtain, image_path, release_order, is_locked_only,
         dpm_base, dpm_max, dpm_surface_base, dpm_surface_max, dpm_air_base, dpm_air_max,
         dpm_underwater_base, dpm_underwater_max,
         burst_base, burst_max, burst_surface_base, burst_surface_max,
         burst_air_base, burst_air_max, burst_underwater_base, burst_underwater_max,
         characteristics_json, shop_json, stats_json, slots_json
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
     for (const uuv of dataset.uuvs) {
       insertUuv.run(
         uuv.slug,
         uuv.name,
+        uuv.description ?? "",
         uuv.type,
         uuv.rarity,
         uuv.tier,
         uuv.country ?? "",
         uuv.howToObtain ?? "",
         uuv.imagePath,
+        uuv.releaseOrder ?? 999999,
+        uuv.isLockedOnly ? 1 : 0,
         uuv.dpmBase ?? 0,
         uuv.dpmMax ?? 0,
         uuv.dpmSurfaceBase ?? 0,
@@ -204,20 +214,55 @@ export function seedCatalog(sqlite, dataset) {
   }
 }
 
-function syncTableImages(sqlite, tableName, items) {
+function syncTableMetadata(sqlite, tableName, items, hasLockedFlag) {
   if (!items || items.length === 0) return;
-  const rows = sqlite.prepare(`SELECT slug, image_path FROM ${tableName}`).all();
-  const currentBySlug = new Map(rows.map((r) => [r.slug, r.image_path]));
-  const pending = items.filter((it) => currentBySlug.get(it.slug) !== it.imagePath);
+  const rows = sqlite
+    .prepare(
+      `SELECT slug, image_path, description, release_order${
+        hasLockedFlag ? ", is_locked_only" : ""
+      } FROM ${tableName}`
+    )
+    .all();
+  const currentBySlug = new Map(rows.map((r) => [r.slug, r]));
+  const pending = items.filter((it) => {
+    const cur = currentBySlug.get(it.slug);
+    if (!cur) return false;
+    const desc = it.description ?? "";
+    const ro = it.releaseOrder ?? 999999;
+    const lo = it.isLockedOnly ? 1 : 0;
+    return (
+      cur.image_path !== it.imagePath ||
+      cur.description !== desc ||
+      Number(cur.release_order) !== ro ||
+      (hasLockedFlag && Number(cur.is_locked_only) !== lo)
+    );
+  });
   if (pending.length === 0) return;
 
   sqlite.exec("BEGIN TRANSACTION;");
   try {
     const upd = sqlite.prepare(
-      `UPDATE ${tableName} SET image_path = ? WHERE slug = ?`
+      `UPDATE ${tableName} SET image_path = ?, description = ?, release_order = ?${
+        hasLockedFlag ? ", is_locked_only = ?" : ""
+      } WHERE slug = ?`
     );
     for (const it of pending) {
-      upd.run(it.imagePath, it.slug);
+      if (hasLockedFlag) {
+        upd.run(
+          it.imagePath,
+          it.description ?? "",
+          it.releaseOrder ?? 999999,
+          it.isLockedOnly ? 1 : 0,
+          it.slug
+        );
+      } else {
+        upd.run(
+          it.imagePath,
+          it.description ?? "",
+          it.releaseOrder ?? 999999,
+          it.slug
+        );
+      }
     }
     sqlite.exec("COMMIT;");
   } catch (err) {
@@ -226,16 +271,11 @@ function syncTableImages(sqlite, tableName, items) {
   }
 }
 
-/**
- * Menyinkronkan image_path ke SQLite yang sudah ada tanpa mengubah id ship/slot atau preset user.
- * @param {import("node:sqlite").DatabaseSync} sqlite
- * @param {import("./seed").CatalogDataset} dataset
- */
 function syncImagePaths(sqlite, dataset) {
-  syncTableImages(sqlite, "ships", dataset.ships);
-  syncTableImages(sqlite, "modules", dataset.modules);
-  syncTableImages(sqlite, "aircraft", dataset.aircraft);
-  syncTableImages(sqlite, "uuvs", dataset.uuvs);
+  syncTableMetadata(sqlite, "ships", dataset.ships, false);
+  syncTableMetadata(sqlite, "modules", dataset.modules, true);
+  syncTableMetadata(sqlite, "aircraft", dataset.aircraft, true);
+  syncTableMetadata(sqlite, "uuvs", dataset.uuvs, true);
 }
 
 /**

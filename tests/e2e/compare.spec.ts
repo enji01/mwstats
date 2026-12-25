@@ -58,10 +58,22 @@ test.describe("E3-S1 Sticky Compare Tray & /compare 3-Column Page", () => {
       await expect(page.getByText("PRESET", { exact: true })).toBeVisible();
       await expect(page.getByText(presetName)).toBeVisible();
 
-      // Toggle global UP switch
+      // Empty 3rd slot shows '+' button and '–' placeholder cells, plus full stats sections
+      const addSlotBtn = page.getByRole("button", { name: "Tambah unit ke Compare" });
+      await expect(addSlotBtn).toBeVisible();
+      await expect(page.getByText("Damage Control")).toBeVisible();
+      await expect(page.getByText("Stealth")).toBeVisible();
+
+      // Toggle global UP switch updates stats and damage dynamically
       const upSwitch = page.getByRole("switch", { name: "Toggle compare upgrade stats" });
+      const dpmRow = page.locator("tr").filter({
+        has: page.locator("td", { hasText: /^Maximum potential DPM$/ }),
+      });
+      const dpmBefore = await dpmRow.textContent();
       await upSwitch.click();
       await expect(upSwitch).toHaveAttribute("aria-checked", "true");
+      const dpmAfter = await dpmRow.textContent();
+      expect(dpmAfter).not.toBe(dpmBefore);
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth

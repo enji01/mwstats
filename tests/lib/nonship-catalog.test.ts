@@ -21,6 +21,7 @@ describe("E2-S1 Modules, Aircraft, and UUV Catalog Queries", () => {
     const lrashm = getModuleDetailBySlug("missile-battery", "lrashm-3ufwf8kh", sqlite);
     expect(lrashm).not.toBeNull();
     expect(lrashm?.name).toBe("LRAShM");
+    expect(lrashm?.description.length).toBeGreaterThan(20);
     expect(lrashm?.dpmMax).toBeGreaterThan(lrashm!.dpmBase);
     expect(lrashm?.burstMax).toBeGreaterThan(lrashm!.burstBase);
   });
@@ -35,6 +36,7 @@ describe("E2-S1 Modules, Aircraft, and UUV Catalog Queries", () => {
     const f35 = getAircraftDetailBySlug("strike-fighter", "f-35-lightning-ii-g36p7izj", sqlite);
     expect(f35).not.toBeNull();
     expect(f35?.name).toBe("F-35 Lightning II");
+    expect(f35?.description.length).toBeGreaterThan(20);
     expect(f35?.burstBase).toBeGreaterThan(0);
   });
 
@@ -48,6 +50,7 @@ describe("E2-S1 Modules, Aircraft, and UUV Catalog Queries", () => {
     const archer = getUuvDetailBySlug("sea-archer-b5246zui", sqlite);
     expect(archer).not.toBeNull();
     expect(archer?.name).toBe("Sea Archer");
+    expect(archer?.description.length).toBeGreaterThan(20);
     expect(archer?.slots.length).toBeGreaterThan(0);
     expect(archer?.dpmBase).toBeGreaterThan(0);
   });

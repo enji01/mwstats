@@ -62,10 +62,7 @@ export function listShips(client: DatabaseSync = getDefaultSqlite()): ShipSummar
     .prepare(
       `SELECT id, slug, name, type, rarity, tier, country, how_to_obtain, image_path
        FROM ships
-       ORDER BY
-         CASE tier WHEN 'III' THEN 1 WHEN 'II' THEN 2 WHEN 'I' THEN 3 ELSE 4 END,
-         CASE rarity WHEN 'Legendary' THEN 1 WHEN 'Epic' THEN 2 WHEN 'Rare' THEN 3 WHEN 'Enhanced' THEN 4 ELSE 5 END,
-         name ASC`
+       ORDER BY release_order ASC, name ASC`
     )
     .all() as Array<{
     id: number;
@@ -412,6 +409,7 @@ export interface ModuleSummary {
 }
 
 export interface ModuleDetailRecord extends ModuleSummary {
+  description: string;
   controlType: string;
   canTargetSurface: boolean;
   canTargetAir: boolean;
@@ -439,6 +437,7 @@ export interface AircraftSummary {
 }
 
 export interface AircraftDetailRecord extends AircraftSummary {
+  description: string;
   dpmSurfaceBase: number;
   dpmSurfaceMax: number;
   dpmAirBase: number;
@@ -473,6 +472,7 @@ export interface UuvSummary {
 }
 
 export interface UuvDetailRecord extends UuvSummary {
+  description: string;
   dpmSurfaceBase: number;
   dpmSurfaceMax: number;
   dpmAirBase: number;
@@ -501,10 +501,7 @@ export interface UuvDetailRecord extends UuvSummary {
 }
 
 const ORDER_CLAUSE = `
-  ORDER BY
-    CASE tier WHEN 'III' THEN 1 WHEN 'II' THEN 2 WHEN 'I' THEN 3 ELSE 4 END,
-    CASE rarity WHEN 'Legendary' THEN 1 WHEN 'Epic' THEN 2 WHEN 'Rare' THEN 3 WHEN 'Enhanced' THEN 4 ELSE 5 END,
-    name ASC
+  ORDER BY release_order ASC, name ASC
 `;
 
 export function listModulesByCategory(
@@ -565,7 +562,7 @@ export function getModuleDetailBySlug(
   ensureSeeded(client);
   const r = client
     .prepare(
-      `SELECT id, slug, name, category, subcategory, rarity, tier, country, control_type, target,
+      `SELECT id, slug, name, description, category, subcategory, rarity, tier, country, control_type, target,
               can_target_surface, can_target_air, can_target_underwater, underwater_launch,
               how_to_obtain, image_path, dpm_base, dpm_max, burst_base, burst_max,
               characteristics_json, shop_json, stats_json
@@ -576,6 +573,7 @@ export function getModuleDetailBySlug(
         id: number;
         slug: string;
         name: string;
+        description: string;
         category: string;
         subcategory: string;
         rarity: string;
@@ -608,6 +606,7 @@ export function getModuleDetailBySlug(
     id: r.id,
     slug: r.slug,
     name: r.name,
+    description: r.description ?? "",
     category: r.category,
     subcategory: r.subcategory,
     rarity: r.rarity,
@@ -685,7 +684,7 @@ export function getAircraftDetailBySlug(
   ensureSeeded(client);
   const r = client
     .prepare(
-      `SELECT id, slug, name, category, rarity, tier, country, how_to_obtain, image_path,
+      `SELECT id, slug, name, description, category, rarity, tier, country, how_to_obtain, image_path,
               dpm_base, dpm_max, dpm_surface_base, dpm_surface_max, dpm_air_base, dpm_air_max,
               dpm_underwater_base, dpm_underwater_max,
               burst_base, burst_max, burst_surface_base, burst_surface_max,
@@ -698,6 +697,7 @@ export function getAircraftDetailBySlug(
         id: number;
         slug: string;
         name: string;
+        description: string;
         category: string;
         rarity: string;
         tier: string;
@@ -731,6 +731,7 @@ export function getAircraftDetailBySlug(
     id: r.id,
     slug: r.slug,
     name: r.name,
+    description: r.description ?? "",
     category: r.category,
     rarity: r.rarity,
     tier: r.tier,
@@ -766,6 +767,7 @@ export function listUuvs(client: DatabaseSync = getDefaultSqlite()): UuvSummary[
       `SELECT id, slug, name, type, rarity, tier, country, how_to_obtain,
               image_path, dpm_base, dpm_max, burst_base, burst_max
        FROM uuvs
+       WHERE is_locked_only = 0
        ${ORDER_CLAUSE}`
     )
     .all() as Array<{
@@ -808,7 +810,7 @@ export function getUuvDetailBySlug(
   ensureSeeded(client);
   const r = client
     .prepare(
-      `SELECT id, slug, name, type, rarity, tier, country, how_to_obtain, image_path,
+      `SELECT id, slug, name, description, type, rarity, tier, country, how_to_obtain, image_path,
               dpm_base, dpm_max, dpm_surface_base, dpm_surface_max, dpm_air_base, dpm_air_max,
               dpm_underwater_base, dpm_underwater_max,
               burst_base, burst_max, burst_surface_base, burst_surface_max,
@@ -821,6 +823,7 @@ export function getUuvDetailBySlug(
         id: number;
         slug: string;
         name: string;
+        description: string;
         type: string;
         rarity: string;
         tier: string;
@@ -855,6 +858,7 @@ export function getUuvDetailBySlug(
     id: r.id,
     slug: r.slug,
     name: r.name,
+    description: r.description ?? "",
     type: r.type,
     rarity: r.rarity,
     tier: r.tier,
@@ -1088,7 +1092,7 @@ export function listSlotCandidates(
                 dpm_base, dpm_max, burst_base, burst_max,
                 can_target_surface, can_target_air, can_target_underwater
          FROM modules
-         WHERE category = ?
+         WHERE category = ? AND is_locked_only = 0
          ${ORDER_CLAUSE}`
       )
       .all(slotCategory) as Array<{
@@ -1136,7 +1140,7 @@ export function listSlotCandidates(
                 burst_base, burst_max, burst_surface_base, burst_surface_max,
                 burst_air_base, burst_air_max, burst_underwater_base, burst_underwater_max
          FROM aircraft
-         WHERE category = ?
+         WHERE category = ? AND is_locked_only = 0
          ${ORDER_CLAUSE}`
       )
       .all(slotCategory) as Array<{
@@ -1203,6 +1207,7 @@ export function listSlotCandidates(
               burst_base, burst_max, burst_surface_base, burst_surface_max,
               burst_air_base, burst_air_max, burst_underwater_base, burst_underwater_max
        FROM uuvs
+       WHERE is_locked_only = 0
        ${ORDER_CLAUSE}`
     )
     .all() as Array<{

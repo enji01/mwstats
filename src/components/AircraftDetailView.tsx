@@ -93,6 +93,11 @@ export function AircraftDetailView({ item }: { item: AircraftDetailRecord }) {
             <p className="mt-1 text-sm text-zinc-400">
               <span style={{ color: rarityColor }}>{item.rarity}</span> · {categoryLabel} · Tier {item.tier}
             </p>
+            {item.description ? (
+              <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+                {item.description}
+              </p>
+            ) : null}
           </div>
         </div>
 

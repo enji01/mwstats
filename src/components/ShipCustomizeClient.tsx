@@ -39,6 +39,7 @@ export function ShipCustomizeClient({
   const [filterByShipTier, setFilterByShipTier] = useState(true);
   const [activeSlotId, setActiveSlotId] = useState<number | null>(null);
   const [pickerQuery, setPickerQuery] = useState("");
+  const [previewUpgraded, setPreviewUpgraded] = useState(false);
 
   const candidateLookup = useMemo(() => {
     const map = new Map<string, SlotCandidateItem>();
@@ -159,43 +160,59 @@ export function ShipCustomizeClient({
         </div>
       </div>
 
-      {/* Live Preview DPM & Burst Summary */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded border border-naval-border bg-naval-surface p-4">
-          <p className="text-xs font-medium text-zinc-400">
-            Preview Maximum potential DPM
-          </p>
-          <div className="mt-2 flex items-baseline justify-between gap-4">
-            <div>
-              <span className="block text-[11px] text-zinc-400">Sebelum Upgrade</span>
-              <span className="tabular-nums text-lg font-bold text-zinc-100">
-                {formatStatNumber(combatStats.dpm.base.total)}
-              </span>
-            </div>
-            <div className="text-right">
-              <span className="block text-[11px] text-accent-upgrade">Sesudah Upgrade</span>
-              <span className="tabular-nums text-lg font-bold text-accent-upgrade">
-                {formatStatNumber(combatStats.dpm.upgraded.total)}
-              </span>
-            </div>
-          </div>
+      {/* Live Preview DPM & Burst Summary (Dynamic UP ON/OFF) */}
+      <div className="space-y-2.5">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-semibold text-zinc-400">
+            Preview Damage Kalkulasi
+          </span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={previewUpgraded}
+            aria-label="Toggle customize preview upgrade"
+            onClick={() => setPreviewUpgraded((prev) => !prev)}
+            className={`rounded-full border px-3 py-1 text-xs font-bold transition-colors ${
+              previewUpgraded
+                ? "border-accent-upgrade bg-accent-upgrade/20 text-accent-upgrade"
+                : "border-naval-border-strong bg-naval-surface text-zinc-300"
+            }`}
+          >
+            UP {previewUpgraded ? "ON" : "OFF"}
+          </button>
         </div>
 
-        <div className="rounded border border-naval-border bg-naval-surface p-4">
-          <p className="text-xs font-medium text-zinc-400">Preview Burst damage</p>
-          <div className="mt-2 flex items-baseline justify-between gap-4">
-            <div>
-              <span className="block text-[11px] text-zinc-400">Sebelum Upgrade</span>
-              <span className="tabular-nums text-lg font-bold text-zinc-100">
-                {formatStatNumber(combatStats.burst.base.total)}
-              </span>
-            </div>
-            <div className="text-right">
-              <span className="block text-[11px] text-accent-upgrade">Sesudah Upgrade</span>
-              <span className="tabular-nums text-lg font-bold text-accent-upgrade">
-                {formatStatNumber(combatStats.burst.upgraded.total)}
-              </span>
-            </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="rounded border border-naval-border bg-naval-surface p-4">
+            <p className="text-xs font-medium text-zinc-400">
+              Preview Maximum potential DPM
+            </p>
+            <p
+              className={`tabular-nums mt-1.5 text-xl font-bold ${
+                previewUpgraded ? "text-accent-upgrade" : "text-zinc-100"
+              }`}
+            >
+              {formatStatNumber(
+                previewUpgraded
+                  ? combatStats.dpm.upgraded.total
+                  : combatStats.dpm.base.total
+              )}
+            </p>
+          </div>
+
+          <div className="rounded border border-naval-border bg-naval-surface p-4">
+            <p className="text-xs font-medium text-zinc-400">Preview Burst damage</p>
+            <p
+              className={`tabular-nums mt-1.5 text-xl font-bold ${
+                previewUpgraded ? "text-accent-upgrade" : "text-zinc-100"
+              }`}
+            >
+              {formatStatNumber(
+                previewUpgraded
+                  ? combatStats.burst.upgraded.total
+                  : combatStats.burst.base.total
+              )}
+            </p>
           </div>
         </div>
       </div>
@@ -350,12 +367,25 @@ export function ShipCustomizeClient({
                   return (
                     <div
                       key={cand.slug}
-                      className={`flex flex-wrap items-center justify-between gap-3 rounded border p-3 ${
+                      className={`flex items-center justify-between gap-3 rounded border p-3 ${
                         selected
-                          ? "border-accent-upgrade bg-emerald-950/25"
+                          ? "border-accent-upgrade bg-accent-upgrade/10"
                           : "border-naval-border bg-naval-surface hover:border-naval-border-strong"
                       }`}
                     >
+                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded border border-naval-border bg-naval-inset sm:h-16 sm:w-16">
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute left-0 top-0 z-10 h-0 w-0 border-r-[14px] border-t-[14px] border-r-transparent"
+                          style={{ borderTopColor: candRarityColor }}
+                        />
+                        <EntityImage
+                          src={cand.imagePath}
+                          alt={cand.name}
+                          className="scale-110 object-cover object-center"
+                        />
+                      </div>
+
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-medium text-zinc-400">
                           <span style={{ color: candRarityColor }}>{cand.rarity}</span> · Tier{" "}
@@ -366,13 +396,13 @@ export function ShipCustomizeClient({
                           {cand.name}
                         </p>
                         <p className="tabular-nums mt-1 text-xs text-zinc-400">
-                          DPM: {formatStatNumber(cand.dpmBase)} /{" "}
-                          <span className="text-accent-upgrade">
-                            {formatStatNumber(cand.dpmMax)}
+                          DPM:{" "}
+                          <span className={previewUpgraded ? "text-accent-upgrade" : "text-zinc-200"}>
+                            {formatStatNumber(previewUpgraded ? cand.dpmMax : cand.dpmBase)}
                           </span>{" "}
-                          · Burst: {formatStatNumber(cand.burstBase)} /{" "}
-                          <span className="text-accent-upgrade">
-                            {formatStatNumber(cand.burstMax)}
+                          · Burst:{" "}
+                          <span className={previewUpgraded ? "text-accent-upgrade" : "text-zinc-200"}>
+                            {formatStatNumber(previewUpgraded ? cand.burstMax : cand.burstBase)}
                           </span>
                         </p>
                       </div>
@@ -380,11 +410,7 @@ export function ShipCustomizeClient({
                       <button
                         type="button"
                         onClick={() => handleSelectCandidate(cand.slug)}
-                        className={`rounded px-4 py-2 text-xs font-semibold ${
-                          selected
-                            ? "bg-accent-primary text-white"
-                            : "bg-accent-primary text-white hover:bg-accent-hover"
-                        }`}
+                        className="shrink-0 rounded bg-accent-primary px-4 py-2 text-xs font-semibold text-white hover:bg-accent-hover"
                       >
                         {selected ? "Terpasang" : "Pilih"}
                       </button>

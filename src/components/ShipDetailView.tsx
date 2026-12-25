@@ -409,118 +409,144 @@ export function ShipDetailView({
           </div>
         </div>
 
-        {/* Maximum potential DPM (Base vs Upgraded) */}
+        {/* Maximum potential DPM (Controlled dynamically by UP ON/OFF) */}
         <div className="rounded border border-naval-border bg-naval-surface p-5">
-          <h3 className="mb-3 text-base font-semibold text-zinc-100">
-            Maximum potential DPM
-          </h3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-naval-border text-xs text-zinc-400">
-                  <th className="py-2 text-left font-medium">Metrik</th>
-                  <th className="py-2 text-right font-medium">Sebelum Upgrade</th>
-                  <th className="py-2 text-right font-medium text-accent-upgrade">
-                    Sesudah Upgrade
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-naval-border">
-                <tr>
-                  <td className="py-2 font-medium text-zinc-200">Maximum potential DPM</td>
-                  <td className="tabular-nums py-2 text-right font-semibold text-zinc-100">
-                    {formatStatNumber(combatStats.dpm.base.total)}
-                  </td>
-                  <td className="tabular-nums py-2 text-right font-bold text-accent-upgrade">
-                    {formatStatNumber(combatStats.dpm.upgraded.total)}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-2 text-zinc-400">DPM vs surface targets</td>
-                  <td className="tabular-nums py-2 text-right font-medium text-zinc-200">
-                    {formatStatNumber(combatStats.dpm.base.surface)}
-                  </td>
-                  <td className="tabular-nums py-2 text-right font-semibold text-accent-upgrade">
-                    {formatStatNumber(combatStats.dpm.upgraded.surface)}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-2 text-zinc-400">DPM vs air targets</td>
-                  <td className="tabular-nums py-2 text-right font-medium text-zinc-200">
-                    {formatStatNumber(combatStats.dpm.base.air)}
-                  </td>
-                  <td className="tabular-nums py-2 text-right font-semibold text-accent-upgrade">
-                    {formatStatNumber(combatStats.dpm.upgraded.air)}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-2 text-zinc-400">DPM vs underwater targets</td>
-                  <td className="tabular-nums py-2 text-right font-medium text-zinc-200">
-                    {formatStatNumber(combatStats.dpm.base.underwater)}
-                  </td>
-                  <td className="tabular-nums py-2 text-right font-semibold text-accent-upgrade">
-                    {formatStatNumber(combatStats.dpm.upgraded.underwater)}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="mb-3 flex items-center justify-between">
+            <h3 className="text-base font-semibold text-zinc-100">
+              Maximum potential DPM
+            </h3>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={statsUpgraded}
+              aria-label="Toggle DPM upgrade"
+              onClick={() => setStatsUpgraded((prev) => !prev)}
+              className={`rounded-full border px-3 py-1 text-xs font-bold transition-colors ${
+                statsUpgraded
+                  ? "border-accent-upgrade bg-accent-upgrade/20 text-accent-upgrade"
+                  : "border-naval-border-strong bg-naval-inset text-zinc-400"
+              }`}
+            >
+              UP {statsUpgraded ? "ON" : "OFF"}
+            </button>
           </div>
+          <table className="w-full text-sm">
+            <tbody className="divide-y divide-naval-border">
+              <tr>
+                <td className="py-2 font-medium text-zinc-200">Maximum potential DPM</td>
+                <td
+                  className={`tabular-nums py-2 text-right font-bold ${
+                    statsUpgraded ? "text-accent-upgrade" : "text-zinc-100"
+                  }`}
+                >
+                  {formatStatNumber(
+                    statsUpgraded
+                      ? combatStats.dpm.upgraded.total
+                      : combatStats.dpm.base.total
+                  )}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2 text-zinc-400">DPM vs surface targets</td>
+                <td className="tabular-nums py-2 text-right font-medium text-zinc-200">
+                  {formatStatNumber(
+                    statsUpgraded
+                      ? combatStats.dpm.upgraded.surface
+                      : combatStats.dpm.base.surface
+                  )}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2 text-zinc-400">DPM vs air targets</td>
+                <td className="tabular-nums py-2 text-right font-medium text-zinc-200">
+                  {formatStatNumber(
+                    statsUpgraded
+                      ? combatStats.dpm.upgraded.air
+                      : combatStats.dpm.base.air
+                  )}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2 text-zinc-400">DPM vs underwater targets</td>
+                <td className="tabular-nums py-2 text-right font-medium text-zinc-200">
+                  {formatStatNumber(
+                    statsUpgraded
+                      ? combatStats.dpm.upgraded.underwater
+                      : combatStats.dpm.base.underwater
+                  )}
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        {/* Burst damage (Right below Maximum potential DPM, Base vs Upgraded) */}
+        {/* Burst damage (Controlled dynamically by UP ON/OFF) */}
         <div className="rounded border border-naval-border bg-naval-surface p-5">
-          <h3 className="mb-3 text-base font-semibold text-zinc-100">Burst damage</h3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-naval-border text-xs text-zinc-400">
-                  <th className="py-2 text-left font-medium">Metrik</th>
-                  <th className="py-2 text-right font-medium">Sebelum Upgrade</th>
-                  <th className="py-2 text-right font-medium text-accent-upgrade">
-                    Sesudah Upgrade
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-naval-border">
-                <tr>
-                  <td className="py-2 font-medium text-zinc-200">Total burst damage</td>
-                  <td className="tabular-nums py-2 text-right font-semibold text-zinc-100">
-                    {formatStatNumber(combatStats.burst.base.total)}
-                  </td>
-                  <td className="tabular-nums py-2 text-right font-bold text-accent-upgrade">
-                    {formatStatNumber(combatStats.burst.upgraded.total)}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-2 text-zinc-400">Burst damage vs surface targets</td>
-                  <td className="tabular-nums py-2 text-right font-medium text-zinc-200">
-                    {formatStatNumber(combatStats.burst.base.surface)}
-                  </td>
-                  <td className="tabular-nums py-2 text-right font-semibold text-accent-upgrade">
-                    {formatStatNumber(combatStats.burst.upgraded.surface)}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-2 text-zinc-400">Burst damage vs air targets</td>
-                  <td className="tabular-nums py-2 text-right font-medium text-zinc-200">
-                    {formatStatNumber(combatStats.burst.base.air)}
-                  </td>
-                  <td className="tabular-nums py-2 text-right font-semibold text-accent-upgrade">
-                    {formatStatNumber(combatStats.burst.upgraded.air)}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-2 text-zinc-400">Burst damage vs underwater targets</td>
-                  <td className="tabular-nums py-2 text-right font-medium text-zinc-200">
-                    {formatStatNumber(combatStats.burst.base.underwater)}
-                  </td>
-                  <td className="tabular-nums py-2 text-right font-semibold text-accent-upgrade">
-                    {formatStatNumber(combatStats.burst.upgraded.underwater)}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="mb-3 flex items-center justify-between">
+            <h3 className="text-base font-semibold text-zinc-100">Burst damage</h3>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={statsUpgraded}
+              aria-label="Toggle Burst damage upgrade"
+              onClick={() => setStatsUpgraded((prev) => !prev)}
+              className={`rounded-full border px-3 py-1 text-xs font-bold transition-colors ${
+                statsUpgraded
+                  ? "border-accent-upgrade bg-accent-upgrade/20 text-accent-upgrade"
+                  : "border-naval-border-strong bg-naval-inset text-zinc-400"
+              }`}
+            >
+              UP {statsUpgraded ? "ON" : "OFF"}
+            </button>
           </div>
+          <table className="w-full text-sm">
+            <tbody className="divide-y divide-naval-border">
+              <tr>
+                <td className="py-2 font-medium text-zinc-200">Total burst damage</td>
+                <td
+                  className={`tabular-nums py-2 text-right font-bold ${
+                    statsUpgraded ? "text-accent-upgrade" : "text-zinc-100"
+                  }`}
+                >
+                  {formatStatNumber(
+                    statsUpgraded
+                      ? combatStats.burst.upgraded.total
+                      : combatStats.burst.base.total
+                  )}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2 text-zinc-400">Burst damage vs surface targets</td>
+                <td className="tabular-nums py-2 text-right font-medium text-zinc-200">
+                  {formatStatNumber(
+                    statsUpgraded
+                      ? combatStats.burst.upgraded.surface
+                      : combatStats.burst.base.surface
+                  )}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2 text-zinc-400">Burst damage vs air targets</td>
+                <td className="tabular-nums py-2 text-right font-medium text-zinc-200">
+                  {formatStatNumber(
+                    statsUpgraded
+                      ? combatStats.burst.upgraded.air
+                      : combatStats.burst.base.air
+                  )}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2 text-zinc-400">Burst damage vs underwater targets</td>
+                <td className="tabular-nums py-2 text-right font-medium text-zinc-200">
+                  {formatStatNumber(
+                    statsUpgraded
+                      ? combatStats.burst.upgraded.underwater
+                      : combatStats.burst.base.underwater
+                  )}
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         {/* Consumables */}
@@ -609,7 +635,7 @@ export function ShipDetailView({
 
                     <div className="mt-3 flex items-center justify-between border-t border-naval-border pt-3 text-xs">
                       <span className="tabular-nums text-zinc-400">
-                        DPM: {formatStatNumber(slot.count * slot.dpmBase)}
+                        DPM: {formatStatNumber(slot.count * (statsUpgraded ? slot.dpmMax : slot.dpmBase))}
                       </span>
                       <Link
                         href={itemHref}

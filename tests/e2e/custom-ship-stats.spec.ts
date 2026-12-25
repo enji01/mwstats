@@ -21,8 +21,11 @@ test.describe("E2-S4 Custom Ship Stats Page", () => {
     await expect(page.getByRole("heading", { name: "ROKS BULGASARI (BBG-01)" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Maximum potential DPM" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Burst damage" })).toBeVisible();
-    await expect(page.getByText("Sebelum Upgrade").first()).toBeVisible();
-    await expect(page.getByText("Sesudah Upgrade").first()).toBeVisible();
+
+    // Flipping UP switch updates DPM & Burst dynamically
+    const dpmSwitch = page.getByRole("switch", { name: "Toggle DPM upgrade" });
+    await dpmSwitch.click();
+    await expect(dpmSwitch).toHaveAttribute("aria-checked", "true");
 
     // Simpan Kustomisasi button appears next to Compare
     const saveBtn = page.getByRole("button", { name: "Simpan Kustomisasi" });
