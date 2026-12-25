@@ -37,11 +37,17 @@ npm.cmd install
 # 3. (Opsional) Seed ulang database lokal manual (auto-seed sudah berjalan saat server/test dijalankan)
 npm.cmd run seed
 
-# 4. (Opsional) Install browser Chromium untuk tes visual Playwright
-npx.cmd playwright install chromium
+# 4. Build produksi dan jalankan server lokal di localhost:3000 (direkomendasikan agar cepat & bersih)
+npm.cmd run build ; npm.cmd run start
+```
 
-# 5. Jalankan server pengembangan di localhost:3000
-npm.cmd run dev
+Untuk menyalakan ulang server di lain waktu (tanpa perlu build ulang):
+
+```powershell
+npm.cmd run start
+```
+
+*(Jika sedang mengembangkan kode dan ingin mode dev, gunakan `npm.cmd run dev`. Jika baru menambahkan gambar baru ke `public/assets/*`, jalankan `npm.cmd run sync:assets`.)*
 ```
 
 Buka `http://localhost:3000` di browser.

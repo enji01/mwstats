@@ -2,12 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { initializeSchema } from "./bootstrap.mjs";
 
+const syncedClients = new WeakSet();
+let cachedCatalog = null;
+
 export function loadDefaultCatalog() {
+  if (cachedCatalog) return cachedCatalog;
   const catalogPath = path.join(process.cwd(), "src", "db", "seed", "catalog.json");
   if (!fs.existsSync(catalogPath)) {
     throw new Error(`Seed catalog tidak ditemukan di ${catalogPath}`);
   }
-  return JSON.parse(fs.readFileSync(catalogPath, "utf-8"));
+  cachedCatalog = JSON.parse(fs.readFileSync(catalogPath, "utf-8"));
+  return cachedCatalog;
 }
 
 /**
@@ -199,18 +204,58 @@ export function seedCatalog(sqlite, dataset) {
   }
 }
 
+function syncTableImages(sqlite, tableName, items) {
+  if (!items || items.length === 0) return;
+  const rows = sqlite.prepare(`SELECT slug, image_path FROM ${tableName}`).all();
+  const currentBySlug = new Map(rows.map((r) => [r.slug, r.image_path]));
+  const pending = items.filter((it) => currentBySlug.get(it.slug) !== it.imagePath);
+  if (pending.length === 0) return;
+
+  sqlite.exec("BEGIN TRANSACTION;");
+  try {
+    const upd = sqlite.prepare(
+      `UPDATE ${tableName} SET image_path = ? WHERE slug = ?`
+    );
+    for (const it of pending) {
+      upd.run(it.imagePath, it.slug);
+    }
+    sqlite.exec("COMMIT;");
+  } catch (err) {
+    sqlite.exec("ROLLBACK;");
+    throw err;
+  }
+}
+
+/**
+ * Menyinkronkan image_path ke SQLite yang sudah ada tanpa mengubah id ship/slot atau preset user.
+ * @param {import("node:sqlite").DatabaseSync} sqlite
+ * @param {import("./seed").CatalogDataset} dataset
+ */
+function syncImagePaths(sqlite, dataset) {
+  syncTableImages(sqlite, "ships", dataset.ships);
+  syncTableImages(sqlite, "modules", dataset.modules);
+  syncTableImages(sqlite, "aircraft", dataset.aircraft);
+  syncTableImages(sqlite, "uuvs", dataset.uuvs);
+}
+
 /**
  * Memastikan database sudah memiliki skema dan data katalog awal (idempoten).
  * @param {import("node:sqlite").DatabaseSync} sqlite
  * @param {import("./seed").CatalogDataset} [dataset]
  */
 export function ensureSeeded(sqlite, dataset) {
-  initializeSchema(sqlite);
-  const row = sqlite.prepare("SELECT COUNT(*) as cnt FROM ships").get();
-  if (row && Number(row.cnt) > 0) {
+  if (!dataset && syncedClients.has(sqlite)) {
     return false;
   }
+  initializeSchema(sqlite);
   const resolvedDataset = dataset ?? loadDefaultCatalog();
+  const row = sqlite.prepare("SELECT COUNT(*) as cnt FROM ships").get();
+  if (row && Number(row.cnt) > 0) {
+    syncImagePaths(sqlite, resolvedDataset);
+    syncedClients.add(sqlite);
+    return false;
+  }
   seedCatalog(sqlite, resolvedDataset);
+  syncedClients.add(sqlite);
   return true;
 }

@@ -61,7 +61,7 @@ export function PresetDetailClient({
   return (
     <div className="space-y-4">
       {wasUpdated ? (
-        <div className="mx-auto max-w-6xl rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+        <div className="mx-auto max-w-5xl rounded border border-naval-border-strong bg-naval-surface px-4 py-3 text-sm text-zinc-200">
           Perubahan pada preset <strong>{preset.name}</strong> berhasil disimpan.
         </div>
       ) : null}
@@ -95,14 +95,14 @@ export function PresetDetailClient({
           aria-labelledby="delete-preset-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
         >
-          <div className="w-full max-w-md rounded-xl border border-naval-border-strong bg-naval-surface p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded border border-naval-border-strong bg-naval-surface p-6 shadow-2xl">
             <h2
               id="delete-preset-title"
-              className="text-lg font-bold text-slate-50"
+              className="text-lg font-bold text-zinc-100"
             >
               Hapus Preset Kustomisasi?
             </h2>
-            <p className="mt-2 text-sm text-slate-300">
+            <p className="mt-2 text-sm text-zinc-300">
               Preset <strong>{preset.name}</strong> untuk kapal{" "}
               <strong>{ship.name}</strong> akan dihapus permanen dari database lokal.
             </p>
@@ -110,7 +110,7 @@ export function PresetDetailClient({
             {deleteError ? (
               <p
                 role="alert"
-                className="mt-3 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-300"
+                className="mt-3 rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-300"
               >
                 {deleteError}
               </p>
@@ -121,7 +121,7 @@ export function PresetDetailClient({
                 type="button"
                 disabled={isDeleting}
                 onClick={() => setConfirmOpen(false)}
-                className="rounded-lg border border-naval-border-strong bg-naval-inset px-4 py-2 text-sm font-medium text-slate-200 hover:bg-naval-hover disabled:opacity-50"
+                className="rounded border border-naval-border-strong bg-naval-inset px-4 py-2 text-sm font-medium text-zinc-200 hover:bg-naval-hover disabled:opacity-50"
               >
                 Batal
               </button>
@@ -129,7 +129,7 @@ export function PresetDetailClient({
                 type="button"
                 disabled={isDeleting}
                 onClick={handleConfirmDelete}
-                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-500 disabled:opacity-50"
+                className="rounded bg-accent-primary px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
               >
                 {isDeleting ? "Menghapus..." : "Ya, Hapus Preset"}
               </button>

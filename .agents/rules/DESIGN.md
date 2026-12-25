@@ -71,6 +71,12 @@ Dokumen ini dikalibrasi tuntas pada **Epik 0 (Pra-Sprint Bootstrap)**. Jika di t
 ```
 
 <!-- DDR_LOG_START -->
+### [DDR-2026-12-25]: Kalibrasi Charcoal Matte Non-AI & Full-Bleed Card Anatomy
+- **Status:** Disahkan
+- **Alasan Perubahan:** Palet biru navy saturasi tinggi dan radius membulat penuh memberi kesan artifisial/template AI. Penyelarasan ke kanvas *charcoal slate* netral (`#1f262c`), permukaan *matte graphite* (`#15181c`), sudut tajam taktis (`4px`), tombol aksi terbelah 50/50 ala `mwstats.info`, label tombol `Cari`, tombol `Load more` muat-semua sekali klik, serta gambar penuh *full-bleed* (`object-cover`) membuat UI jauh lebih manusiawi dan otentik.
+- **Keputusan Token / Aturan Baru:** `--bg-canvas: #1f262c`, `--bg-sidebar: #121518`, `--bg-surface: #15181c`, `--bg-inset: #27313a`, `--border-subtle: #2b333c`, `--accent-primary: #d94a3d`, `--accent-upgrade: #2eab6f`, radius kartu/tombol `4px` (`rounded`).
+- **Komponen Terdampak:** `src/styles/design-tokens.css`, `src/app/globals.css`, dan seluruh komponen UI `src/components/*.tsx`.
+
 ### [DDR-2026-12-24]: Kalibrasi Awal Dark Tactical Naval 1:1 & Token Fisik
 - **Status:** Disahkan
 - **Alasan Perubahan:** Mengunci palet warna, skala tipografi `.tabular-nums`, tata letak grid 3 kolom, penempatan tombol kustomisasi/preset (`RULE-05`), serta aturan tanpa file aset ikon (`RULE-06`) pada fase Bootstrap Epik 0.

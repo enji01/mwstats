@@ -15,7 +15,14 @@ test.describe("E2-S2 Filter Drawer & Global Search", () => {
 
     await expect(page.getByRole("heading", { name: "ROKS BULGASARI (BBG-01)" })).toBeVisible();
 
-    await page.goto("/search?q=Sea+Archer");
+    const viewport = page.viewportSize();
+    if (viewport && viewport.width >= 1024) {
+      await page.getByLabel("Search units").fill("Sea Archer");
+      await page.getByRole("button", { name: "Cari" }).click();
+      await expect(page).toHaveURL(/\/search\?q=Sea(%20|\+)Archer/);
+    } else {
+      await page.goto("/search?q=Sea+Archer");
+    }
     await expect(page.getByRole("heading", { name: "Sea Archer", exact: true })).toBeVisible();
 
     const overflow = await page.evaluate(

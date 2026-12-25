@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className="dark">
-      <body className="min-h-screen bg-naval-canvas text-slate-50 antialiased">
+      <body className="min-h-screen bg-naval-canvas text-zinc-100 antialiased">
         <AppShell>{children}</AppShell>
       </body>
     </html>

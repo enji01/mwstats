@@ -108,14 +108,14 @@ export function CustomShipClient({
           aria-labelledby="save-preset-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
         >
-          <div className="w-full max-w-md rounded-xl border border-naval-border-strong bg-naval-surface p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded border border-naval-border-strong bg-naval-surface p-6 shadow-2xl">
             <h2
               id="save-preset-title"
-              className="text-lg font-bold text-slate-50"
+              className="text-lg font-bold text-zinc-100"
             >
               {presetId ? "Perbarui Preset Kustomisasi" : "Simpan Preset Kustomisasi"}
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-zinc-400">
               Kapal: {ship.name} · Tier {ship.tier}
             </p>
 
@@ -123,7 +123,7 @@ export function CustomShipClient({
               <div>
                 <label
                   htmlFor="preset-name"
-                  className="block text-sm font-medium text-slate-200"
+                  className="block text-sm font-medium text-zinc-200"
                 >
                   Nama Preset <span className="text-red-400">*</span>
                 </label>
@@ -135,14 +135,14 @@ export function CustomShipClient({
                   onChange={(e) => setPresetName(e.target.value)}
                   placeholder="Contoh: Build Anti-Kapal Selam"
                   autoFocus
-                  className="mt-1.5 w-full rounded-lg border border-naval-border-strong bg-naval-inset px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                  className="mt-1.5 w-full rounded border border-naval-border-strong bg-naval-inset px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-accent-primary focus:outline-none focus:ring-2 focus:ring-accent-primary/40"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="preset-note"
-                  className="block text-sm font-medium text-slate-200"
+                  className="block text-sm font-medium text-zinc-200"
                 >
                   Catatan (opsional)
                 </label>
@@ -153,14 +153,14 @@ export function CustomShipClient({
                   value={presetNote}
                   onChange={(e) => setPresetNote(e.target.value)}
                   placeholder="Catatan tambahan mengenai peran atau komposisi senjata..."
-                  className="mt-1.5 w-full rounded-lg border border-naval-border-strong bg-naval-inset px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                  className="mt-1.5 w-full rounded border border-naval-border-strong bg-naval-inset px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-accent-primary focus:outline-none focus:ring-2 focus:ring-accent-primary/40"
                 />
               </div>
 
               {errorMsg ? (
                 <p
                   role="alert"
-                  className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-300"
+                  className="rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-300"
                 >
                   {errorMsg}
                 </p>
@@ -171,14 +171,14 @@ export function CustomShipClient({
                   type="button"
                   disabled={submitting}
                   onClick={() => setModalOpen(false)}
-                  className="rounded-lg border border-naval-border-strong bg-naval-inset px-4 py-2 text-sm font-medium text-slate-200 hover:bg-naval-hover disabled:opacity-50"
+                  className="rounded border border-naval-border-strong bg-naval-inset px-4 py-2 text-sm font-medium text-zinc-200 hover:bg-naval-hover disabled:opacity-50"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+                  className="rounded bg-accent-primary px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
                 >
                   {submitting ? "Menyimpan..." : "Simpan"}
                 </button>

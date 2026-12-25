@@ -1,25 +1,26 @@
-/* MW Stats Localhost — Design Tokens (Dark Tactical Naval 1:1) */
+/* MW Stats Localhost — Matte Charcoal Tactical Tokens (Non-AI Utilitarian) */
 :root {
   /* Surface & Canvas */
-  --bg-canvas: #0b111e;
-  --bg-sidebar: #111827;
-  --bg-surface: #162032;
-  --bg-surface-hover: #1c2940;
-  --bg-elevated: #1e293b;
-  --border-subtle: #24324a;
-  --border-strong: #334155;
+  --bg-canvas: #1f262c;
+  --bg-sidebar: #121518;
+  --bg-surface: #15181c;
+  --bg-inset: #27313a;
+  --bg-surface-hover: #1c2026;
+  --bg-elevated: #232930;
+  --border-subtle: #2b333c;
+  --border-strong: #3a4450;
 
   /* Typography */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
 
-  /* Brand & Tactical Accents */
-  --accent-primary: #3b82f6;
-  --accent-primary-hover: #2563eb;
-  --accent-upgrade: #22c55e;
-  --accent-danger: #ef4444;
-  --accent-warning: #f59e0b;
+  /* Restrained Human Tactical Accents */
+  --accent-primary: #d94a3d;
+  --accent-primary-hover: #c23e32;
+  --accent-upgrade: #2eab6f;
+  --accent-danger: #d94a3d;
+  --accent-warning: #d9822b;
 
   /* Modern Warships Rarity Tokens */
   --rarity-legendary: #a855f7;
@@ -28,9 +29,9 @@
   --rarity-enhanced: #22c55e;
   --rarity-common: #64748b;
 
-  /* Layout & Spacing (8pt Grid) */
+  /* Layout & Spacing */
   --sidebar-width: 260px;
-  --radius-card: 0.75rem;
-  --radius-button: 0.5rem;
-  --radius-badge: 0.375rem;
+  --radius-card: 0.25rem;
+  --radius-button: 0.25rem;
+  --radius-badge: 0.1875rem;
 }
