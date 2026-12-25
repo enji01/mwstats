@@ -57,23 +57,23 @@ export function CompareTray() {
       aria-label="Compare tray"
       className="fixed bottom-0 left-0 right-0 z-40 border-t border-naval-border-strong bg-naval-surface/95 px-4 py-3 shadow-2xl backdrop-blur lg:left-[260px]"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-5xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="tabular-nums rounded-md bg-blue-600/20 px-2.5 py-1 text-xs font-bold text-blue-300">
+          <span className="tabular-nums rounded-md bg-accent-primary/20 px-2.5 py-1 text-xs font-bold text-accent-primary">
             {KIND_LABELS[activeKind]} · {items.length}/{MAX_COMPARE_ITEMS}
           </span>
 
           {items.map((item) => (
             <span
               key={item.slug}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-naval-border-strong bg-naval-inset px-2.5 py-1 text-xs font-medium text-slate-100"
+              className="inline-flex items-center gap-1.5 rounded border border-naval-border-strong bg-naval-inset px-2.5 py-1 text-xs font-medium text-zinc-100"
             >
               <span className="max-w-[160px] truncate">{item.name}</span>
               <button
                 type="button"
                 aria-label={`Hapus ${item.name}`}
                 onClick={() => removeCompareTrayItem(item.slug)}
-                className="rounded px-1 text-slate-400 hover:bg-naval-hover hover:text-red-300"
+                className="rounded px-1 text-zinc-400 hover:bg-naval-hover hover:text-red-300"
               >
                 &times;
               </button>
@@ -94,13 +94,13 @@ export function CompareTray() {
           <button
             type="button"
             onClick={() => clearCompareTray()}
-            className="rounded-lg border border-naval-border-strong bg-naval-inset px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-red-500 hover:text-red-300"
+            className="rounded border border-naval-border-strong bg-naval-inset px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-red-500 hover:text-red-300"
           >
             Clear
           </button>
           <Link
             href={compareHref}
-            className="tabular-nums rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
+            className="tabular-nums rounded bg-accent-primary px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
           >
             Compare ({items.length}/{MAX_COMPARE_ITEMS})
           </Link>

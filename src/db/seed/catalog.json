@@ -216,7 +216,7 @@
       "country": "Peru",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/bap-almirante-grau-clm-81-wvu8elob.png",
+      "imagePath": "/assets/ships/AlmiranteGrau.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -658,7 +658,7 @@
       "country": "Brazil",
       "bonus": "20%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/br-tamandare-f200-9x1c4yb0.png",
+      "imagePath": "/assets/ships/Tamandare.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -1088,7 +1088,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box Event Pass",
-      "imagePath": "/assets/ships/cn-type-055a-bot7x29q.png",
+      "imagePath": "/assets/ships/Type055A.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -1324,7 +1324,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/cn-07x-e7r8vidg.png",
+      "imagePath": "/assets/ships/07X.avif",
       "characteristics": {
         "Type": "Assault Landing Ship",
         "Rarity": "Epic",
@@ -1560,7 +1560,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/cn-chengying-5e4v0jnl.png",
+      "imagePath": "/assets/ships/Chengying.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -1796,7 +1796,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Gacha Loot box",
-      "imagePath": "/assets/ships/cn-chixiao-7w1kzoq2.png",
+      "imagePath": "/assets/ships/ChiXiao.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -2030,7 +2030,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Shop Event Pass",
-      "imagePath": "/assets/ships/cn-chong-qing-e2g1anfp.png",
+      "imagePath": "/assets/ships/ChongQing.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -2246,7 +2246,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/cn-cstp-2bdgawdc.png",
+      "imagePath": "/assets/ships/CSTP.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -2462,7 +2462,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Bundle Loot box Event Pass",
-      "imagePath": "/assets/ships/cn-ddg-203-kylin-4vjutymm.png",
+      "imagePath": "/assets/ships/DDG203.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -2698,7 +2698,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/cn-dx-125-1ij43f2l.png",
+      "imagePath": "/assets/ships/DX125.jpg",
       "characteristics": {
         "Type": "Hovercraft",
         "Rarity": "Legendary",
@@ -2914,7 +2914,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/cn-huaqing-bbe-01-7itucuns.png",
+      "imagePath": "/assets/ships/Huaqing.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -3150,7 +3150,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/cn-liren-75te7i2z.png",
+      "imagePath": "/assets/ships/Liren.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -3386,7 +3386,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Market Bundle",
-      "imagePath": "/assets/ships/cn-project-055g-f4zhuli5.png",
+      "imagePath": "/assets/ships/Project055G.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -3642,7 +3642,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/project-1143e-nyklq6y9.png",
+      "imagePath": "/assets/ships/Project1143E.jpg",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Legendary",
@@ -3878,7 +3878,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/cn-project-1164e-daga2tvi.png",
+      "imagePath": "/assets/ships/Project2164E.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -4124,7 +4124,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/cn-project-cg90-eb7m9t1g.png",
+      "imagePath": "/assets/ships/ProjectCCG90.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -4360,7 +4360,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/cn-shiyan-7a4sdz11.png",
+      "imagePath": "/assets/ships/ShiYan.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -4576,7 +4576,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/cn-ssa-4a4pxtt9.png",
+      "imagePath": "/assets/ships/ProjectSSA.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -4770,7 +4770,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/cn-tianjin-f1sunz6c.png",
+      "imagePath": "/assets/ships/Tianjin.avif",
       "characteristics": {
         "Type": "Assault Carrier",
         "Rarity": "Epic",
@@ -5219,7 +5219,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/cn-type-003-znlp2utt.png",
+      "imagePath": "/assets/ships/Type003.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -5454,7 +5454,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/cn-type-004-59wtbf64.png",
+      "imagePath": "/assets/ships/Type004.avif",
       "characteristics": {
         "Type": "Assault Carrier",
         "Rarity": "Epic",
@@ -5876,7 +5876,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/cn-type-039c-467uigh3.png",
+      "imagePath": "/assets/ships/Type039C.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -6072,7 +6072,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/cn-type-051b-shenzhen-6tz23f5p.png",
+      "imagePath": "/assets/ships/Type051B.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -6306,7 +6306,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Bundle Gacha",
-      "imagePath": "/assets/ships/cn-type-052c-haikou-ctx8ix1j.png",
+      "imagePath": "/assets/ships/Type052C.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -6735,7 +6735,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box Event Pass",
-      "imagePath": "/assets/ships/cn-type-052dm-dazhou-7dbl4gt2.png",
+      "imagePath": "/assets/ships/Type052DM.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -7372,7 +7372,7 @@
       "country": "China",
       "bonus": "0%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/cn-type-054a-jiangkai-ii-7g386ptd.png",
+      "imagePath": "/assets/ships/Type054.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -7577,7 +7577,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box Event Pass",
-      "imagePath": "/assets/ships/cn-type-054b-5hrrtk9i.png",
+      "imagePath": "/assets/ships/Type054B.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -8233,7 +8233,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Gacha",
-      "imagePath": "/assets/ships/cn-type-058-97rswlds.png",
+      "imagePath": "/assets/ships/Type058.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -8449,7 +8449,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Ranked Store",
-      "imagePath": "/assets/ships/cn-type-071-2zimq6nq.png",
+      "imagePath": "/assets/ships/Type071.jpg",
       "characteristics": {
         "Type": "Assault Landing Ship",
         "Rarity": "Legendary",
@@ -8929,7 +8929,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/cn-type-076-f1ohfqlq.png",
+      "imagePath": "/assets/ships/Type076.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -9331,7 +9331,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/cn-type-093ag-k2vce4fx.png",
+      "imagePath": "/assets/ships/Type093AG.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -9700,7 +9700,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/cn-type-096-3l58t6js.png",
+      "imagePath": "/assets/ships/Type096.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -9896,7 +9896,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/cn-type-100-3vtmo6h9.png",
+      "imagePath": "/assets/ships/Type100.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -10276,7 +10276,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Gacha Event Pass",
-      "imagePath": "/assets/ships/cn-type-956e-hangzhou-c33wy088.png",
+      "imagePath": "/assets/ships/Type956E.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -10502,7 +10502,7 @@
       "country": "China",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/cn-type-956em-ningbo-5wtc0q3v.png",
+      "imagePath": "/assets/ships/Type956EM.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -10716,7 +10716,7 @@
       "country": "Germany",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/fgs-admiral-graf-spee-9ancrxim.png",
+      "imagePath": "/assets/ships/AdmiralGrafSpee.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -10942,7 +10942,7 @@
       "country": "Germany",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/fgs-bismarck-h-41v-rjih0ip7.png",
+      "imagePath": "/assets/ships/BismarckH41V.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -11393,7 +11393,7 @@
       "country": "Germany",
       "bonus": "20%",
       "howToObtain": "Gacha Loot box",
-      "imagePath": "/assets/ships/fgs-f124-6grl1gwv.png",
+      "imagePath": "/assets/ships/F124.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -11627,7 +11627,7 @@
       "country": "Germany",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box Event Pass",
-      "imagePath": "/assets/ships/fgs-f125-2lmuvlns.png",
+      "imagePath": "/assets/ships/F125.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -11863,7 +11863,7 @@
       "country": "Germany",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/f126-52mx9rak.png",
+      "imagePath": "/assets/ships/F126.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -12079,7 +12079,7 @@
       "country": "Germany",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box Event Pass",
-      "imagePath": "/assets/ships/fgs-f127-50aq0mb8.png",
+      "imagePath": "/assets/ships/F127.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -12481,7 +12481,7 @@
       "country": "Germany",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/fgs-tirpitz-2x4vjcbx.png",
+      "imagePath": "/assets/ships/Tirpitz.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -12725,7 +12725,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Gacha Loot box",
-      "imagePath": "/assets/ships/fs-aquitaine-d650-alovu1b8.png",
+      "imagePath": "/assets/ships/Aquitaine.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -12939,7 +12939,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Market Loot box",
-      "imagePath": "/assets/ships/fs-blue-shark-45c4bip0.png",
+      "imagePath": "/assets/ships/BlueShark.jpg",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Legendary",
@@ -13175,7 +13175,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/fs-charles-de-gaulle-r91-cc3y0mfq.png",
+      "imagePath": "/assets/ships/R91CharlesDeGaulle.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -13389,7 +13389,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/dcns-evolved-8yjpcjtb.png",
+      "imagePath": "/assets/ships/DCNSEvolved.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -13625,7 +13625,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Gacha Loot box",
-      "imagePath": "/assets/ships/fs-forbin-bancmaay.png",
+      "imagePath": "/assets/ships/Forbin.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -13859,7 +13859,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/fs-jeanne-darc-5eak11dd.png",
+      "imagePath": "/assets/ships/JeannedArc.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -14075,7 +14075,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/fs-le-triomphant-c6r79so9.png",
+      "imagePath": "/assets/ships/Triomphant.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -14261,7 +14261,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/fs-normandie-d651-1ew40feg.png",
+      "imagePath": "/assets/ships/Normandie.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -14495,7 +14495,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Gacha Loot box",
-      "imagePath": "/assets/ships/fs-ocean-avenger-ezm5pt53.png",
+      "imagePath": "/assets/ships/OceanAvenger.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -14721,7 +14721,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/fs-pang-2ksl5sy0.png",
+      "imagePath": "/assets/ships/PANG.jpg",
       "characteristics": {
         "Type": "Assault Carrier",
         "Rarity": "Legendary",
@@ -14957,7 +14957,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/fs-richelieu-ekvmsh1v.png",
+      "imagePath": "/assets/ships/Richelieu.avif",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Epic",
@@ -15191,7 +15191,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/smx-25-bnytvir7.png",
+      "imagePath": "/assets/ships/SMX25.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -15397,7 +15397,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/smx-31-855arl1b.png",
+      "imagePath": "/assets/ships/SMX31.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -15603,7 +15603,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/fs-snle-3g-c91ef9c3.png",
+      "imagePath": "/assets/ships/SNLE.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -15797,7 +15797,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/fs-super-alsace-csmtwwej.png",
+      "imagePath": "/assets/ships/SuperAlsace.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -16043,7 +16043,7 @@
       "country": "France",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Bundle Gacha",
-      "imagePath": "/assets/ships/swordship-e20e25i0.png",
+      "imagePath": "/assets/ships/Swordship.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -16465,7 +16465,7 @@
       "country": "Australia",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/hmas-hobart-ddgh-39-9foks21l.png",
+      "imagePath": "/assets/ships/Hobart.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -16721,7 +16721,7 @@
       "country": "United Kingdom",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/hms-defender-d36-6dx9iyyd.png",
+      "imagePath": "/assets/ships/DefenderD36.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -17182,7 +17182,7 @@
       "country": "United Kingdom",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/hms-fearless-l170-2epjvedm.png",
+      "imagePath": "/assets/ships/Fearless.avif",
       "characteristics": {
         "Type": "Assault Landing Ship",
         "Rarity": "Epic",
@@ -17428,7 +17428,7 @@
       "country": "United Kingdom",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/hms-glasgow-type-26-c0xwbgxg.png",
+      "imagePath": "/assets/ships/Type26.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -17664,7 +17664,7 @@
       "country": "United Kingdom",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/hms-hood-l577qcc4.png",
+      "imagePath": "/assets/ships/Hood.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -17910,7 +17910,7 @@
       "country": "United Kingdom",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/hms-paladin-d200-ehn7qn9m.png",
+      "imagePath": "/assets/ships/Paladin.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -18371,7 +18371,7 @@
       "country": "United Kingdom",
       "bonus": "20%",
       "howToObtain": "Ranked Store",
-      "imagePath": "/assets/ships/hms-rodney-4069jfe4.png",
+      "imagePath": "/assets/ships/Rodney.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -18781,7 +18781,7 @@
       "country": "United Kingdom",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/hms-type-32-5o49m5z6.png",
+      "imagePath": "/assets/ships/Type32.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -19015,7 +19015,7 @@
       "country": "United Kingdom",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Gacha Event Pass",
-      "imagePath": "/assets/ships/hms-type-83-9r95gzzc.png",
+      "imagePath": "/assets/ships/HMSType83.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -19261,7 +19261,7 @@
       "country": "United Kingdom",
       "bonus": "20%",
       "howToObtain": "Bundle Gacha Loot box",
-      "imagePath": "/assets/ships/hms-uxv-combatant-ex19663a.png",
+      "imagePath": "/assets/ships/UXVCombatant.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -19485,7 +19485,7 @@
       "country": "United Kingdom",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/hms-vanguard-s28-20cqoync.png",
+      "imagePath": "/assets/ships/Vanguard.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -19689,7 +19689,7 @@
       "country": "Thailand",
       "bonus": "20%",
       "howToObtain": "Bundle",
-      "imagePath": "/assets/ships/htms-bhumibol-adulyadej-53fq1ef6.png",
+      "imagePath": "/assets/ships/Bhumibol.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -19903,7 +19903,7 @@
       "country": "Thailand",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/htms-chang-lpd-792-1pce59xv.png",
+      "imagePath": "/assets/ships/Chang.avif",
       "characteristics": {
         "Type": "Assault Landing Ship",
         "Rarity": "Epic",
@@ -20149,7 +20149,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Bundle Gacha",
-      "imagePath": "/assets/ships/ijn-kongo-eyttug0n.png",
+      "imagePath": "/assets/ships/Kongo.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -20343,7 +20343,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/ijn-yamato-9e27la0v.png",
+      "imagePath": "/assets/ships/Yamato.avif",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Epic",
@@ -20763,7 +20763,7 @@
       "country": "India",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/ins-nilgiri-p-17a-e4ekr138.png",
+      "imagePath": "/assets/ships/Nilgiri.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -20989,7 +20989,7 @@
       "country": "India",
       "bonus": "20%",
       "howToObtain": "Ranked Store",
-      "imagePath": "/assets/ships/s5-td9j70fl.png",
+      "imagePath": "/assets/ships/S5Class.jpg",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Legendary",
@@ -21183,7 +21183,7 @@
       "country": "India",
       "bonus": "20%",
       "howToObtain": "Bundle",
-      "imagePath": "/assets/ships/ins-vikramaditya-5jwfh9en.png",
+      "imagePath": "/assets/ships/Vikramaditya.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -21427,7 +21427,7 @@
       "country": "India",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/ins-vikrant-iac-i-c8kh3nax.png",
+      "imagePath": "/assets/ships/Vikrant.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -21663,7 +21663,7 @@
       "country": "India",
       "bonus": "0%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/ins-visakhapatnam-d66-8umh6j1n.png",
+      "imagePath": "/assets/ships/Visakhapatnam.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -21899,7 +21899,7 @@
       "country": "Italy",
       "bonus": "20%",
       "howToObtain": "Bundle",
-      "imagePath": "/assets/ships/it-andrea-doria-d-553-dsvx4w7c.png",
+      "imagePath": "/assets/ships/AndreaDoria.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -22113,7 +22113,7 @@
       "country": "Italy",
       "bonus": "20%",
       "howToObtain": "Shop Battle Pass",
-      "imagePath": "/assets/ships/it-caio-duilio-b1jrhpn5.png",
+      "imagePath": "/assets/ships/CaioDuilio.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -22318,7 +22318,7 @@
       "country": "Italy",
       "bonus": "20%",
       "howToObtain": "Shop Battle Pass",
-      "imagePath": "/assets/ships/it-cavour-di7z0w6t.png",
+      "imagePath": "/assets/ships/Cavour.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -22533,7 +22533,7 @@
       "country": "Italy",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Gacha Loot box",
-      "imagePath": "/assets/ships/it-ddx-ckokn02d.png",
+      "imagePath": "/assets/ships/DDX.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -22759,7 +22759,7 @@
       "country": "Italy",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/it-fremm-evo-9fy1wh9q.png",
+      "imagePath": "/assets/ships/FREMMEVO.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -23189,7 +23189,7 @@
       "country": "Italy",
       "bonus": "20%",
       "howToObtain": "Shop Bundle",
-      "imagePath": "/assets/ships/it-luigi-durand-de-la-penne-d-560-ajyoycna.png",
+      "imagePath": "/assets/ships/LuigiDurand.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -23395,7 +23395,7 @@
       "country": "Italy",
       "bonus": "0%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/it-paolo-thaon-di-revel-p430-30qh9w30.png",
+      "imagePath": "/assets/ships/PaoloThaon.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -23601,7 +23601,7 @@
       "country": "Italy",
       "bonus": "20%",
       "howToObtain": "Gacha Loot box",
-      "imagePath": "/assets/ships/it-trieste-l9880-1qyrzkxk.png",
+      "imagePath": "/assets/ships/Trieste.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -23825,7 +23825,7 @@
       "country": "Italy",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/it-vittorio-veneto-c-550-9wby2bo2.png",
+      "imagePath": "/assets/ships/VittorioVeneto.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -24059,7 +24059,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/js-30dx-5r8yzujd.png",
+      "imagePath": "/assets/ships/30DX.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -24293,7 +24293,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/js-akizuki-dd-115-1xqixhgv.png",
+      "imagePath": "/assets/ships/Akizuki.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -24519,7 +24519,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/js-amagi-ccleev5x.png",
+      "imagePath": "/assets/ships/Amagi.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -25146,7 +25146,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/js-hyuga-bm82ei8n.png",
+      "imagePath": "/assets/ships/Hyuga.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -25372,7 +25372,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/js-ibuki-asev-1001-62xgdloq.png",
+      "imagePath": "/assets/ships/Ibuki.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -25628,7 +25628,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Gacha Event Pass",
-      "imagePath": "/assets/ships/js-izanami-1fipq1sz.png",
+      "imagePath": "/assets/ships/Izanami.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -25824,7 +25824,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Gacha Loot box Event Pass",
-      "imagePath": "/assets/ships/js-izumo-99huj3gd.png",
+      "imagePath": "/assets/ships/Izumo.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -26070,7 +26070,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/js-katori-9u38xrhv.png",
+      "imagePath": "/assets/ships/Katori.avif",
       "characteristics": {
         "Type": "Assault Landing Ship",
         "Rarity": "Epic",
@@ -26521,7 +26521,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/js-maya-ddg-179-8qup0vog.png",
+      "imagePath": "/assets/ships/DDG179.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -26767,7 +26767,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box Event Pass",
-      "imagePath": "/assets/ships/js-mogami-ffm-1-9ljpi7f5.png",
+      "imagePath": "/assets/ships/Mogami.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -26993,7 +26993,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/js-musashi-aegis-6wcj7mur.png",
+      "imagePath": "/assets/ships/MusashiAegis.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -27229,7 +27229,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/js-shirane-aegis-53qnc72q.png",
+      "imagePath": "/assets/ships/ShiraneAegis.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -27473,7 +27473,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/js-taigei-ss-513-ae4ysljj.png",
+      "imagePath": "/assets/ships/Taigei.jpg",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Legendary",
@@ -27649,7 +27649,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/js-takanami-dd-110-d30512wp.png",
+      "imagePath": "/assets/ships/Takanami.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -27855,7 +27855,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Market Bundle Gacha",
-      "imagePath": "/assets/ships/js-yamato-aegis-db4surkh.png",
+      "imagePath": "/assets/ships/YamatoAegis.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -28081,7 +28081,7 @@
       "country": "Japan",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/js-zuikaku-dda-1-8bl722nz.png",
+      "imagePath": "/assets/ships/Zuikaku.avif",
       "characteristics": {
         "Type": "Assault Carrier",
         "Rarity": "Epic",
@@ -28327,7 +28327,7 @@
       "country": "DPRK",
       "bonus": "20%",
       "howToObtain": "Bundle Gacha Event Pass",
-      "imagePath": "/assets/ships/kpn-choe-hyon-bhknz0qx.png",
+      "imagePath": "/assets/ships/ChoeHyon.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -28747,7 +28747,7 @@
       "country": "Indonesia",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/kri-ifcx-260-1zdpyf3k.png",
+      "imagePath": "/assets/ships/IFCX260.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -28983,7 +28983,7 @@
       "country": "Indonesia",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/kri-nusantara-6tr2bdxq.png",
+      "imagePath": "/assets/ships/Nusantara.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -29239,7 +29239,7 @@
       "country": "Indonesia",
       "bonus": "20%",
       "howToObtain": "Shop Bundle",
-      "imagePath": "/assets/ships/kri-raden-eddy-martadinata-331-cbmluwkk.png",
+      "imagePath": "/assets/ships/Martadinata331.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -29455,7 +29455,7 @@
       "country": "Indonesia",
       "bonus": "20%",
       "howToObtain": "Ranked Store",
-      "imagePath": "/assets/ships/kri-sriwijaya-225-73a3x1fs.png",
+      "imagePath": "/assets/ships/Sriwijaya.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -29679,7 +29679,7 @@
       "country": "USA",
       "bonus": "0%",
       "howToObtain": "Time Limited Event: April 2024",
-      "imagePath": "/assets/ships/oil-tanker-8fq9xzf1.png",
+      "imagePath": "/assets/ships/RacingTanker.avif",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -29822,7 +29822,7 @@
       "country": "Pan Spatial",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/pan-spatial-argonas-cpa5zsxm.png",
+      "imagePath": "/assets/ships/Argonas.jpg",
       "characteristics": {
         "Type": "Ekranoplan",
         "Rarity": "Legendary",
@@ -30018,7 +30018,7 @@
       "country": "Pan Spatial",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/pan-spatial-bermuda-6236okuv.png",
+      "imagePath": "/assets/ships/Bermuda.jpg",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Legendary",
@@ -30234,7 +30234,7 @@
       "country": "Pan Spatial",
       "bonus": "20%",
       "howToObtain": "Gacha Loot box",
-      "imagePath": "/assets/ships/pan-spatial-hexeres-9jao5h3f.png",
+      "imagePath": "/assets/ships/Hexeres.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -30458,7 +30458,7 @@
       "country": "Pan Spatial",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/pan-spatial-nautilos-eav580wm.png",
+      "imagePath": "/assets/ships/Nautilos.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -30652,7 +30652,7 @@
       "country": "Pan Spatial",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/pan-spatial-redrum-bk6f2pz6.png",
+      "imagePath": "/assets/ships/REDRUM.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -30868,7 +30868,7 @@
       "country": "Pan Spatial",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/pan-spatial-sawtooth-by8fjw5t.png",
+      "imagePath": "/assets/ships/Sawtooth.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -31104,7 +31104,7 @@
       "country": "Pan Spatial",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/pan-spatial-teton-t7nabh2n.png",
+      "imagePath": "/assets/ships/Teton.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -31330,7 +31330,7 @@
       "country": "Pan Spatial",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/pan-spatial-zeus-91snxwmh.png",
+      "imagePath": "/assets/ships/Zeus.jpg",
       "characteristics": {
         "Type": "Hovercraft",
         "Rarity": "Legendary",
@@ -31506,7 +31506,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/rf-admiral-basisty-740leay9.png",
+      "imagePath": "/assets/ships/AdmiralBasisty.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -31722,7 +31722,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/rf-admiral-chabanenko-djs80o6e.png",
+      "imagePath": "/assets/ships/AdmiralChabanenko.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -31946,7 +31946,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box Event Pass",
-      "imagePath": "/assets/ships/rf-admiral-gorshkov-aglz164z.png",
+      "imagePath": "/assets/ships/AdmiralGorshkov.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -32367,7 +32367,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/rf-admiral-isakov-9yj7hmxx.png",
+      "imagePath": "/assets/ships/AdmiralIsakov.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -32613,7 +32613,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Ranked Store",
-      "imagePath": "/assets/ships/rf-admiral-kharlamov-9mquz8yy.png",
+      "imagePath": "/assets/ships/AdmiralHarlamov.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -33482,7 +33482,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/rf-anchar-project-1199-caomvpkf.png",
+      "imagePath": "/assets/ships/Anchar.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -33913,7 +33913,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/rf-atakrp-941-bis-8r6pg4el.png",
+      "imagePath": "/assets/ships/Project941Bis.jpg",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Legendary",
@@ -34129,7 +34129,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/rf-azov-1134-bf-7uxxblwg.png",
+      "imagePath": "/assets/ships/Azov.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -34538,7 +34538,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Gacha Loot box",
-      "imagePath": "/assets/ships/rf-bartini-a-2000-7-2axqkqjh.png",
+      "imagePath": "/assets/ships/BartiniA2000.avif",
       "characteristics": {
         "Type": "Ekranoplan",
         "Rarity": "Epic",
@@ -34772,7 +34772,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box Event Pass",
-      "imagePath": "/assets/ships/rf-belgorod-k-329-dsfxrbn4.png",
+      "imagePath": "/assets/ships/K239Belgorod.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -34968,7 +34968,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/rf-bora-project-1239-95nbb40n.png",
+      "imagePath": "/assets/ships/Project1239.avif",
       "characteristics": {
         "Type": "Hovercraft",
         "Rarity": "Epic",
@@ -35184,7 +35184,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Shop Battle Pass",
-      "imagePath": "/assets/ships/rf-bpk-admiral-panteleyev-ep74lngl.png",
+      "imagePath": "/assets/ships/AdmiralPanteleev.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -35605,7 +35605,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/rf-burevestnik-project-905-6q9t2gqz.png",
+      "imagePath": "/assets/ships/Project905.avif",
       "characteristics": {
         "Type": "Ekranoplan",
         "Rarity": "Epic",
@@ -36007,7 +36007,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/rf-dmitry-donskoy-tk-208-cx2pb6xg.png",
+      "imagePath": "/assets/ships/DmitryDonskoy.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -36407,7 +36407,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Bundle Gacha",
-      "imagePath": "/assets/ships/rf-groznyy-3zrxb4hk.png",
+      "imagePath": "/assets/ships/Groznyy.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -36621,7 +36621,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/rf-kerch-139rb0et.png",
+      "imagePath": "/assets/ships/Kerch.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -36857,7 +36857,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/rf-kronshtadt-815vfrkh.png",
+      "imagePath": "/assets/ships/Kronshtadt.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -37279,7 +37279,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/rf-lider-project-23560-9qy9ez3x.png",
+      "imagePath": "/assets/ships/Lider.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -37504,7 +37504,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Shop Battle Pass",
-      "imagePath": "/assets/ships/rf-loon-project-903-22bn9k76.png",
+      "imagePath": "/assets/ships/Loon.avif",
       "characteristics": {
         "Type": "Ekranoplan",
         "Rarity": "Epic",
@@ -37689,7 +37689,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Bundle",
-      "imagePath": "/assets/ships/rf-project-12322-pomornik-bjafmis8.png",
+      "imagePath": "/assets/ships/Project12322.avif",
       "characteristics": {
         "Type": "Hovercraft",
         "Rarity": "Epic",
@@ -37863,7 +37863,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Market Loot box",
-      "imagePath": "/assets/ships/rf-moscow-7gzo9gh9.png",
+      "imagePath": "/assets/ships/Moscow.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -38109,7 +38109,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/rf-novorossiysk-762ast60.png",
+      "imagePath": "/assets/ships/Novorossiysk.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -38335,7 +38335,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/rf-project-1165-svarog-d8e4s6kx.png",
+      "imagePath": "/assets/ships/Project1165Svarog.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -38571,7 +38571,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Shop Bundle Gacha",
-      "imagePath": "/assets/ships/rf-project-2145-kxv8wpho.png",
+      "imagePath": "/assets/ships/Project2145.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -38807,7 +38807,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Gacha Loot box",
-      "imagePath": "/assets/ships/rf-project-22350m-814uzwf9.png",
+      "imagePath": "/assets/ships/Project22350M.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -39051,7 +39051,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/rf-rusich-3000-8odzuait.png",
+      "imagePath": "/assets/ships/Rusich3000.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -39287,7 +39287,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/rf-shkval-project-23560e-624laidz.png",
+      "imagePath": "/assets/ships/Project23560E.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -39533,7 +39533,7 @@
       "country": "Russia",
       "bonus": "0%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/rf-shtorm-15qbwj8j.png",
+      "imagePath": "/assets/ships/Shtorm.avif",
       "characteristics": {
         "Type": "Assault Carrier",
         "Rarity": "Epic",
@@ -39933,7 +39933,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Bundle",
-      "imagePath": "/assets/ships/rf-sovetsky-soyuz-1z7wzejn.png",
+      "imagePath": "/assets/ships/SovetskySoyuz.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -40127,7 +40127,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/rf-strazh-9flih21h.png",
+      "imagePath": "/assets/ships/Straj.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -40331,7 +40331,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Event Pass",
-      "imagePath": "/assets/ships/rf-tark-kirov-ddxv37dy.png",
+      "imagePath": "/assets/ships/Kirov.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -40567,7 +40567,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/rf-tark-pyotr-velikiy-bztzpplb.png",
+      "imagePath": "/assets/ships/PyotrVelikiy.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -40812,7 +40812,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/rf-typhoon-15wqctux.png",
+      "imagePath": "/assets/ships/Typhoon.avif",
       "characteristics": {
         "Type": "Assault Carrier",
         "Rarity": "Epic",
@@ -41273,7 +41273,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/rf-vladimir-andreev-3vu7558r.png",
+      "imagePath": "/assets/ships/VladimirAndreev.avif",
       "characteristics": {
         "Type": "Assault Landing Ship",
         "Rarity": "Epic",
@@ -41509,7 +41509,7 @@
       "country": "Russia",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/rf-vladivostok-dlhbnv8p.png",
+      "imagePath": "/assets/ships/Vladivostok.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -42143,7 +42143,7 @@
       "country": "South Korea",
       "bonus": "20%",
       "howToObtain": "Bundle",
-      "imagePath": "/assets/ships/roks-bulgasari-bbg-01-chtvrowj.png",
+      "imagePath": "/assets/ships/Bulgasari.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -42387,7 +42387,7 @@
       "country": "South Korea",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Event Pass",
-      "imagePath": "/assets/ships/roks-ffx-batch-iii-1eaht3js.png",
+      "imagePath": "/assets/ships/FFXBatchIII.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -42623,7 +42623,7 @@
       "country": "South Korea",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/roks-cvx-6febdxvr.png",
+      "imagePath": "/assets/ships/CVX.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -42838,7 +42838,7 @@
       "country": "South Korea",
       "bonus": "20%",
       "howToObtain": "Market Bundle",
-      "imagePath": "/assets/ships/roks-fd-8000-3e4ulpox.png",
+      "imagePath": "/assets/ships/FD8000.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -43054,7 +43054,7 @@
       "country": "South Korea",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/roks-geobukseon-ii-37gkq0s6.png",
+      "imagePath": "/assets/ships/GeobukseonII.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -43290,7 +43290,7 @@
       "country": "South Korea",
       "bonus": "20%",
       "howToObtain": "Bundle Gacha",
-      "imagePath": "/assets/ships/roks-ghost-commander-ax0b5h1a.png",
+      "imagePath": "/assets/ships/GhostCommander.avif",
       "characteristics": {
         "Type": "Assault Carrier",
         "Rarity": "Epic",
@@ -43534,7 +43534,7 @@
       "country": "South Korea",
       "bonus": "20%",
       "howToObtain": "Battle Pass",
-      "imagePath": "/assets/ships/roks-hdf-6000-6f4u5rmd.png",
+      "imagePath": "/assets/ships/HDF6000.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -43758,7 +43758,7 @@
       "country": "South Korea",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/roks-jang-yeong-sil-b3ek9nuj.png",
+      "imagePath": "/assets/ships/JangYeong.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -43934,7 +43934,7 @@
       "country": "South Korea",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Bundle Loot box",
-      "imagePath": "/assets/ships/roks-kdx-iii-batch-ii-1qm6cq75.png",
+      "imagePath": "/assets/ships/KDXIIIBatchII.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -44170,7 +44170,7 @@
       "country": "South Korea",
       "bonus": "20%",
       "howToObtain": "Gacha Loot box",
-      "imagePath": "/assets/ships/roks-jss-alzep9cb.png",
+      "imagePath": "/assets/ships/JSS.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -44599,7 +44599,7 @@
       "country": "South Korea",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/roks-kddx-s-e50ctygf.png",
+      "imagePath": "/assets/ships/KDDXS.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -44835,7 +44835,7 @@
       "country": "South Korea",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/roks-ocean-8200-7s6anf5j.png",
+      "imagePath": "/assets/ships/Ocean8200.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -45295,7 +45295,7 @@
       "country": "Spain",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box Event Pass",
-      "imagePath": "/assets/ships/sps-f-110-bmfqyo8c.png",
+      "imagePath": "/assets/ships/F110.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -45521,7 +45521,7 @@
       "country": "Spain",
       "bonus": "20%",
       "howToObtain": "Ranked Store",
-      "imagePath": "/assets/ships/sps-smart-4000-7tcicd5t.png",
+      "imagePath": "/assets/ships/SMART4000.jpg",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Legendary",
@@ -45745,7 +45745,7 @@
       "country": "Spain",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/sps-smart-8000-1sze6uxo.png",
+      "imagePath": "/assets/ships/SMART8000.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -45971,7 +45971,7 @@
       "country": "Türkiye",
       "bonus": "20%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/tcg-istanbul-f-515-vwsdk5yr.png",
+      "imagePath": "/assets/ships/Istanbul.avif",
       "characteristics": {
         "Type": "Frigate",
         "Rarity": "Epic",
@@ -46177,7 +46177,7 @@
       "country": "Türkiye",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/tf-2000-cvt4hdyc.png",
+      "imagePath": "/assets/ships/TF2000.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -46403,7 +46403,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/uss-america-lha-6-all9qn4g.png",
+      "imagePath": "/assets/ships/AmericaLHA6.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -46639,7 +46639,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box Event Pass",
-      "imagePath": "/assets/ships/uss-arkansas-cgn-41-6v9740y5.png",
+      "imagePath": "/assets/ships/CGN41Arkansas.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -47316,7 +47316,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Gacha Advent calendar",
-      "imagePath": "/assets/ships/uss-battlecruiser-2000-681sg7z6.png",
+      "imagePath": "/assets/ships/Battlecruiser2000.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -47540,7 +47540,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/uss-boston-cag-1-c1lpsv2n.png",
+      "imagePath": "/assets/ships/Boston.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -47776,7 +47776,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/uss-california-cgn-36-90lj2ubd.png",
+      "imagePath": "/assets/ships/CaliforniaCGN36.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -48020,7 +48020,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/uss-cgx-21-8fsx4dek.png",
+      "imagePath": "/assets/ships/CGX21.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -48246,7 +48246,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/uss-constitution-ddr-2000-c5hvzhch.png",
+      "imagePath": "/assets/ships/DDR2000.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -48462,7 +48462,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/uss-ddgx-60w87p6b.png",
+      "imagePath": "/assets/ships/DDGX.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -48698,7 +48698,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Market Bundle",
-      "imagePath": "/assets/ships/uss-defiant-bbg-1-4hnu8mk7.png",
+      "imagePath": "/assets/ships/Defiant.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -48944,7 +48944,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/uss-district-of-columbia-ssbn-826-b5j3w1k7.png",
+      "imagePath": "/assets/ships/Columbia.avif",
       "characteristics": {
         "Type": "Submarine",
         "Rarity": "Epic",
@@ -49150,7 +49150,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/uss-enterprise-cvn-80-cjv171ks.png",
+      "imagePath": "/assets/ships/EnterpriseCVN80.avif",
       "characteristics": {
         "Type": "Assault Carrier",
         "Rarity": "Epic",
@@ -49602,7 +49602,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/uss-fletcher-dd-992-6oiru4je.png",
+      "imagePath": "/assets/ships/Fletcher.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -50811,7 +50811,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/uss-iowa-bb-61-t4oh5bmo.png",
+      "imagePath": "/assets/ships/Iowa.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -51035,7 +51035,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Gacha Loot box Advent calendar",
-      "imagePath": "/assets/ships/uss-jack-h-lucas-ddg-125-4c9c5khf.png",
+      "imagePath": "/assets/ships/JackHLucas.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -51475,7 +51475,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/uss-long-beach-cgn-9-608zj3qy.png",
+      "imagePath": "/assets/ships/LongBeach.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -51701,7 +51701,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/uss-lyndon-b-johnson-ddg-1002-2ywf6g7d.png",
+      "imagePath": "/assets/ships/Johnson.jpg",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Legendary",
@@ -51938,7 +51938,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Shop Gacha Event Pass",
-      "imagePath": "/assets/ships/uss-massachusetts-bb-1012-7eh3im5l.png",
+      "imagePath": "/assets/ships/Massachusetts.avif",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Epic",
@@ -52164,7 +52164,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box",
-      "imagePath": "/assets/ships/uss-michael-monsoor-ddg-1001-7s3yu3vv.png",
+      "imagePath": "/assets/ships/Monsoor.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -52390,7 +52390,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/uss-midway-cv-41-1sfbndry.png",
+      "imagePath": "/assets/ships/Midway.avif",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Epic",
@@ -52604,7 +52604,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/uss-missouri-bb-63-evcciigv.png",
+      "imagePath": "/assets/ships/Missouri.avif",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Epic",
@@ -52829,7 +52829,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/uss-montana-bb-67-9y4l2u5u.png",
+      "imagePath": "/assets/ships/Montana.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -53075,7 +53075,7 @@
       "country": "USA",
       "bonus": "0%",
       "howToObtain": "Time Limited Event: December 2022",
-      "imagePath": "/assets/ships/uss-musk-cvn-x-9illys4w.png",
+      "imagePath": "/assets/ships/Musk.jpg",
       "characteristics": {
         "Type": "Helicarrier",
         "Rarity": "Legendary",
@@ -53299,7 +53299,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Shop",
-      "imagePath": "/assets/ships/uss-nemesis-cv-02-43yvb4rg.png",
+      "imagePath": "/assets/ships/Nemesis.jpg",
       "characteristics": {
         "Type": "Carrier",
         "Rarity": "Legendary",
@@ -53545,7 +53545,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Market Bundle Loot box",
-      "imagePath": "/assets/ships/uss-new-hampshire-bb-1011-7m3ycl81.png",
+      "imagePath": "/assets/ships/Hampshire.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -53791,7 +53791,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Market Bundle",
-      "imagePath": "/assets/ships/uss-new-jersey-bb-62-b8bsrvtr.png",
+      "imagePath": "/assets/ships/NewJersey.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -54672,7 +54672,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Gacha",
-      "imagePath": "/assets/ships/uss-san-antonio-lpd-17-83h504qy.png",
+      "imagePath": "/assets/ships/SanAntonio.avif",
       "characteristics": {
         "Type": "Assault Landing Ship",
         "Rarity": "Epic",
@@ -55112,7 +55112,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Ranked Store",
-      "imagePath": "/assets/ships/uss-shiloh-cg-67-arvf7tvk.png",
+      "imagePath": "/assets/ships/Shiloh.jpg",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Legendary",
@@ -55346,7 +55346,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Bundle",
-      "imagePath": "/assets/ships/uss-south-dakota-bb-57-707cidu6.png",
+      "imagePath": "/assets/ships/SouthDakota.jpg",
       "characteristics": {
         "Type": "Battleship",
         "Rarity": "Legendary",
@@ -55540,7 +55540,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market",
-      "imagePath": "/assets/ships/uss-spruance-dd-963-c9mroaw8.png",
+      "imagePath": "/assets/ships/Spruance.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -55776,7 +55776,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Battle Pass Market Loot box Event Pass",
-      "imagePath": "/assets/ships/uss-ted-stevens-ddg-128-2hpnkxw2.png",
+      "imagePath": "/assets/ships/TedStevens.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",
@@ -56002,7 +56002,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Bundle",
-      "imagePath": "/assets/ships/uss-truxtun-cgn-35-cttin0ve.png",
+      "imagePath": "/assets/ships/Truxtun.avif",
       "characteristics": {
         "Type": "Cruiser",
         "Rarity": "Epic",
@@ -56461,7 +56461,7 @@
       "country": "USA",
       "bonus": "20%",
       "howToObtain": "Shop Gacha",
-      "imagePath": "/assets/ships/uss-zumwalt-ddg-1000-u0npbb5s.png",
+      "imagePath": "/assets/ships/Zumwalt.avif",
       "characteristics": {
         "Type": "Destroyer",
         "Rarity": "Epic",

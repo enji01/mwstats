@@ -84,26 +84,26 @@ export function CompareClient({ result, hasQueryItems }: CompareClientProps) {
     return (
       <div className="mx-auto max-w-4xl space-y-6">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-slate-50">Compare Unit</h1>
+          <h1 className="text-2xl font-bold text-zinc-100">Compare Unit</h1>
         </div>
-        <div className="rounded-xl border border-naval-border bg-naval-surface p-10 text-center">
-          <p className="text-base font-semibold text-slate-200">
+        <div className="rounded border border-naval-border bg-naval-surface p-10 text-center">
+          <p className="text-base font-semibold text-zinc-200">
             Belum ada item dipilih untuk dibandingkan
           </p>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-zinc-400">
             Klik tombol Compare pada maksimal 3 Ships/Preset, Modules, Aircraft, atau
             Unmanned Vessels yang sejenis, lalu buka halaman ini.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Link
               href="/ships"
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500"
+              className="rounded bg-accent-primary px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover"
             >
               Jelajahi Ships
             </Link>
             <Link
               href="/presets"
-              className="rounded-lg border border-naval-border-strong bg-naval-inset px-4 py-2 text-sm font-semibold text-slate-200 hover:border-blue-500"
+              className="rounded border border-naval-border-strong bg-naval-inset px-4 py-2 text-sm font-semibold text-zinc-200 hover:border-naval-border-strong"
             >
               Lihat Preset
             </Link>
@@ -114,13 +114,13 @@ export function CompareClient({ result, hasQueryItems }: CompareClientProps) {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-50">
+          <h1 className="text-2xl font-bold text-zinc-100">
             Compare ({result.columns.length}/3)
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-zinc-400">
             Perbandingan statistik berdampingan · Angka terbaik ditandai hijau
           </p>
         </div>
@@ -134,8 +134,8 @@ export function CompareClient({ result, hasQueryItems }: CompareClientProps) {
             onClick={() => setUpgraded((prev) => !prev)}
             className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
               upgraded
-                ? "border-emerald-500 bg-emerald-500/20 text-emerald-300"
-                : "border-naval-border-strong bg-naval-surface text-slate-300"
+                ? "border-accent-upgrade bg-accent-upgrade/20 text-accent-upgrade"
+                : "border-naval-border-strong bg-naval-surface text-zinc-300"
             }`}
           >
             UP {upgraded ? "ON" : "OFF"}
@@ -144,7 +144,7 @@ export function CompareClient({ result, hasQueryItems }: CompareClientProps) {
           <button
             type="button"
             onClick={handleClear}
-            className="rounded-lg border border-naval-border-strong bg-naval-surface px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-red-500 hover:text-red-300"
+            className="rounded border border-naval-border-strong bg-naval-surface px-3.5 py-1.5 text-xs font-semibold text-zinc-300 hover:border-red-500 hover:text-red-300"
           >
             Clear All
           </button>
@@ -286,11 +286,11 @@ function ShipCompareTable({
   ];
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-naval-border bg-naval-surface">
+    <div className="overflow-x-auto rounded border border-naval-border bg-naval-surface">
       <table className="w-full min-w-[640px] border-collapse text-sm">
         <thead>
           <tr className="border-b border-naval-border bg-naval-inset/60 align-top">
-            <th className="w-56 p-4 text-left text-xs font-semibold text-slate-400">
+            <th className="w-56 p-4 text-left text-xs font-semibold text-zinc-400">
               Unit / Atribut
             </th>
             {columns.map((col) => {
@@ -298,14 +298,14 @@ function ShipCompareTable({
               return (
                 <th key={col.id} className="min-w-[210px] p-4 text-left font-normal">
                   <div className="space-y-2.5">
-                    <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-naval-border bg-naval-inset">
+                    <div className="relative aspect-[16/9] overflow-hidden rounded border border-naval-border bg-naval-inset">
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute left-0 top-0 z-10 h-0 w-0 border-r-[28px] border-t-[28px] border-r-transparent"
                         style={{ borderTopColor: rarityColor }}
                       />
                       {col.isPreset ? (
-                        <span className="absolute right-2 top-2 z-20 rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                        <span className="absolute right-2 top-2 z-20 rounded bg-accent-primary px-2 py-0.5 text-[10px] font-bold text-white">
                           PRESET
                         </span>
                       ) : null}
@@ -317,17 +317,17 @@ function ShipCompareTable({
                     </div>
                     <div>
                       {col.isPreset ? (
-                        <p className="text-xs font-bold text-emerald-400">
+                        <p className="text-xs font-bold text-accent-upgrade">
                           {col.presetName}
                         </p>
                       ) : null}
                       <Link
                         href={col.href}
-                        className="text-sm font-bold text-slate-50 hover:text-blue-400"
+                        className="text-sm font-bold text-zinc-100 hover:text-accent-primary"
                       >
                         {col.ship.name}
                       </Link>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-zinc-400">
                         <span style={{ color: rarityColor }}>{col.ship.rarity}</span> ·{" "}
                         {col.ship.type} · Tier {col.ship.tier}
                       </p>
@@ -335,7 +335,7 @@ function ShipCompareTable({
                     <button
                       type="button"
                       onClick={() => onRemove(col.id)}
-                      className="rounded border border-naval-border-strong px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:border-red-500 hover:text-red-300"
+                      className="rounded border border-naval-border-strong px-2.5 py-1 text-[11px] font-medium text-zinc-300 hover:border-red-500 hover:text-red-300"
                     >
                       Hapus
                     </button>
@@ -350,7 +350,7 @@ function ShipCompareTable({
             const best = findBestMax(row.values);
             return (
               <tr key={row.label} className="hover:bg-naval-hover/40">
-                <td className="px-4 py-2.5 text-slate-400">{row.label}</td>
+                <td className="px-4 py-2.5 text-zinc-400">{row.label}</td>
                 {row.displays.map((disp, idx) => {
                   const val = row.values[idx];
                   const isBest = best !== null && val !== null && val === best;
@@ -358,7 +358,7 @@ function ShipCompareTable({
                     <td
                       key={`${row.label}-${columns[idx].id}`}
                       className={`tabular-nums px-4 py-2.5 ${
-                        isBest ? "font-bold text-emerald-400" : "font-medium text-slate-100"
+                        isBest ? "font-bold text-accent-upgrade" : "font-medium text-zinc-100"
                       }`}
                     >
                       {disp}
@@ -369,7 +369,7 @@ function ShipCompareTable({
             );
           })}
           <tr className="align-top">
-            <td className="px-4 py-3 text-slate-400">Modules / Slot Senjata</td>
+            <td className="px-4 py-3 text-zinc-400">Modules / Slot Senjata</td>
             {columns.map((col) => (
               <td key={`${col.id}-slots`} className="px-4 py-3">
                 <ul className="space-y-1.5 text-xs">
@@ -378,7 +378,7 @@ function ShipCompareTable({
                       key={slot.id}
                       className="flex items-center justify-between gap-2 rounded border border-naval-border bg-naval-inset px-2.5 py-1.5"
                     >
-                      <span className="text-slate-200">
+                      <span className="text-zinc-200">
                         <strong className="tabular-nums">{slot.count}X</strong>{" "}
                         {slot.itemName}
                       </span>
@@ -602,11 +602,11 @@ function GenericItemCompareTable({
   onRemove: (slug: string) => void;
 }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-naval-border bg-naval-surface">
+    <div className="overflow-x-auto rounded border border-naval-border bg-naval-surface">
       <table className="w-full min-w-[580px] border-collapse text-sm">
         <thead>
           <tr className="border-b border-naval-border bg-naval-inset/60 align-top">
-            <th className="w-52 p-4 text-left text-xs font-semibold text-slate-400">
+            <th className="w-52 p-4 text-left text-xs font-semibold text-zinc-400">
               Unit / Metrik
             </th>
             {headers.map((h) => {
@@ -614,7 +614,7 @@ function GenericItemCompareTable({
               return (
                 <th key={h.slug} className="min-w-[190px] p-4 text-left font-normal">
                   <div className="space-y-2.5">
-                    <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-naval-border bg-naval-inset">
+                    <div className="relative aspect-[16/9] overflow-hidden rounded border border-naval-border bg-naval-inset">
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute left-0 top-0 z-10 h-0 w-0 border-r-[28px] border-t-[28px] border-r-transparent"
@@ -625,18 +625,18 @@ function GenericItemCompareTable({
                     <div>
                       <Link
                         href={h.href}
-                        className="text-sm font-bold text-slate-50 hover:text-blue-400"
+                        className="text-sm font-bold text-zinc-100 hover:text-accent-primary"
                       >
                         {h.name}
                       </Link>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-zinc-400">
                         <span style={{ color: rarityColor }}>{h.rarity}</span> · {h.subtitle}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => onRemove(h.slug)}
-                      className="rounded border border-naval-border-strong px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:border-red-500 hover:text-red-300"
+                      className="rounded border border-naval-border-strong px-2.5 py-1 text-[11px] font-medium text-zinc-300 hover:border-red-500 hover:text-red-300"
                     >
                       Hapus
                     </button>
@@ -651,7 +651,7 @@ function GenericItemCompareTable({
             const best = findBestMax(row.values);
             return (
               <tr key={row.label} className="hover:bg-naval-hover/40">
-                <td className="px-4 py-2.5 text-slate-400">{row.label}</td>
+                <td className="px-4 py-2.5 text-zinc-400">{row.label}</td>
                 {row.displays.map((disp, idx) => {
                   const val = row.values[idx];
                   const isBest = best !== null && val !== null && val === best;
@@ -659,7 +659,7 @@ function GenericItemCompareTable({
                     <td
                       key={`${row.label}-${headers[idx].slug}`}
                       className={`tabular-nums px-4 py-2.5 ${
-                        isBest ? "font-bold text-emerald-400" : "font-medium text-slate-100"
+                        isBest ? "font-bold text-accent-upgrade" : "font-medium text-zinc-100"
                       }`}
                     >
                       {disp}

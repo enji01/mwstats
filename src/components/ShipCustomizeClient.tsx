@@ -108,19 +108,19 @@ export function ShipCustomizeClient({
   const backHref = presetId ? `/presets/${presetId}` : `/ships/${ship.slug}`;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Link
             href={backHref}
-            className="inline-flex items-center gap-2 rounded-lg border border-naval-border bg-naval-surface px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-blue-500"
+            className="inline-flex items-center gap-2 rounded border border-naval-border bg-naval-surface px-3.5 py-2 text-sm font-medium text-zinc-200 hover:border-naval-border-strong"
           >
             <span>&larr;</span>
             <span>Kembali</span>
           </Link>
           <div>
-            <p className="text-xs text-slate-400">Kustomisasi Persenjataan · Tier {ship.tier}</p>
-            <h1 className="text-xl font-bold text-slate-50 sm:text-2xl">{ship.name}</h1>
+            <p className="text-xs text-zinc-400">Kustomisasi Persenjataan · Tier {ship.tier}</p>
+            <h1 className="text-xl font-bold text-zinc-100 sm:text-2xl">{ship.name}</h1>
           </div>
         </div>
 
@@ -130,10 +130,10 @@ export function ShipCustomizeClient({
             role="switch"
             aria-checked={filterByShipTier}
             onClick={() => setFilterByShipTier((prev) => !prev)}
-            className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+            className={`rounded border px-3 py-2 text-xs font-semibold transition-colors ${
               filterByShipTier
-                ? "border-blue-500 bg-blue-600/20 text-blue-300"
-                : "border-naval-border-strong bg-naval-surface text-slate-300"
+                ? "border-accent-primary bg-accent-primary/15 text-zinc-100"
+                : "border-naval-border-strong bg-naval-surface text-zinc-300"
             }`}
           >
             Filter sesuai Tier kapal: {filterByShipTier ? "ON" : "OFF"}
@@ -143,7 +143,7 @@ export function ShipCustomizeClient({
             <button
               type="button"
               onClick={() => setOverrides({})}
-              className="rounded-lg border border-naval-border-strong bg-naval-surface px-3 py-2 text-xs font-semibold text-slate-300 hover:border-blue-500"
+              className="rounded border border-naval-border-strong bg-naval-surface px-3 py-2 text-xs font-semibold text-zinc-300 hover:border-naval-border-strong"
             >
               Reset Default
             </button>
@@ -152,7 +152,7 @@ export function ShipCustomizeClient({
           <button
             type="button"
             onClick={handleDone}
-            className="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            className="rounded bg-accent-primary px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent-primary"
           >
             Selesai
           </button>
@@ -161,38 +161,38 @@ export function ShipCustomizeClient({
 
       {/* Live Preview DPM & Burst Summary */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-naval-border bg-naval-surface p-4">
-          <p className="text-xs font-medium text-slate-400">
+        <div className="rounded border border-naval-border bg-naval-surface p-4">
+          <p className="text-xs font-medium text-zinc-400">
             Preview Maximum potential DPM
           </p>
           <div className="mt-2 flex items-baseline justify-between gap-4">
             <div>
-              <span className="block text-[11px] text-slate-400">Sebelum Upgrade</span>
-              <span className="tabular-nums text-lg font-bold text-slate-100">
+              <span className="block text-[11px] text-zinc-400">Sebelum Upgrade</span>
+              <span className="tabular-nums text-lg font-bold text-zinc-100">
                 {formatStatNumber(combatStats.dpm.base.total)}
               </span>
             </div>
             <div className="text-right">
-              <span className="block text-[11px] text-emerald-400">Sesudah Upgrade</span>
-              <span className="tabular-nums text-lg font-bold text-emerald-400">
+              <span className="block text-[11px] text-accent-upgrade">Sesudah Upgrade</span>
+              <span className="tabular-nums text-lg font-bold text-accent-upgrade">
                 {formatStatNumber(combatStats.dpm.upgraded.total)}
               </span>
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-naval-border bg-naval-surface p-4">
-          <p className="text-xs font-medium text-slate-400">Preview Burst damage</p>
+        <div className="rounded border border-naval-border bg-naval-surface p-4">
+          <p className="text-xs font-medium text-zinc-400">Preview Burst damage</p>
           <div className="mt-2 flex items-baseline justify-between gap-4">
             <div>
-              <span className="block text-[11px] text-slate-400">Sebelum Upgrade</span>
-              <span className="tabular-nums text-lg font-bold text-slate-100">
+              <span className="block text-[11px] text-zinc-400">Sebelum Upgrade</span>
+              <span className="tabular-nums text-lg font-bold text-zinc-100">
                 {formatStatNumber(combatStats.burst.base.total)}
               </span>
             </div>
             <div className="text-right">
-              <span className="block text-[11px] text-emerald-400">Sesudah Upgrade</span>
-              <span className="tabular-nums text-lg font-bold text-emerald-400">
+              <span className="block text-[11px] text-accent-upgrade">Sesudah Upgrade</span>
+              <span className="tabular-nums text-lg font-bold text-accent-upgrade">
                 {formatStatNumber(combatStats.burst.upgraded.total)}
               </span>
             </div>
@@ -209,11 +209,11 @@ export function ShipCustomizeClient({
           return (
             <div
               key={slot.id}
-              className={`flex flex-col overflow-hidden rounded-xl border bg-naval-surface ${
+              className={`flex flex-col overflow-hidden rounded border bg-naval-surface ${
                 slot.locked
                   ? "border-naval-border opacity-85"
                   : isModified
-                    ? "border-emerald-500/70"
+                    ? "border-accent-upgrade/70"
                     : "border-naval-border"
               }`}
             >
@@ -224,15 +224,15 @@ export function ShipCustomizeClient({
                   style={{ borderTopColor: rarityColor }}
                 />
                 <div className="absolute left-2.5 top-2.5 z-20 flex items-center gap-1.5">
-                  <span className="tabular-nums rounded bg-slate-100 px-2 py-0.5 text-xs font-extrabold text-slate-900">
+                  <span className="tabular-nums rounded bg-zinc-100 px-2 py-0.5 text-xs font-extrabold text-zinc-950">
                     {slot.count}X
                   </span>
                   {slot.locked ? (
-                    <span className="rounded bg-amber-500/90 px-2 py-0.5 text-[11px] font-bold text-slate-950">
+                    <span className="rounded bg-amber-500/90 px-2 py-0.5 text-[11px] font-bold text-zinc-950">
                       LOCKED
                     </span>
                   ) : isModified ? (
-                    <span className="rounded bg-emerald-500 px-2 py-0.5 text-[11px] font-bold text-slate-950">
+                    <span className="rounded bg-emerald-500 px-2 py-0.5 text-[11px] font-bold text-zinc-950">
                       CUSTOM
                     </span>
                   ) : null}
@@ -246,22 +246,22 @@ export function ShipCustomizeClient({
 
               <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-zinc-400">
                     <span style={{ color: rarityColor }}>{slot.itemRarity}</span> ·{" "}
                     {getSlotCategoryLabel(slot.slotCategory)}
                   </p>
-                  <h2 className="mt-1 text-sm font-semibold text-slate-100">
+                  <h2 className="mt-1 text-sm font-semibold text-zinc-100">
                     {slot.itemName}
                   </h2>
-                  <p className="tabular-nums mt-2 text-xs text-slate-400">
+                  <p className="tabular-nums mt-2 text-xs text-zinc-400">
                     DPM: {formatStatNumber(slot.count * slot.dpmBase)} ➔{" "}
-                    <span className="text-emerald-400">
+                    <span className="text-accent-upgrade">
                       {formatStatNumber(slot.count * slot.dpmMax)}
                     </span>
                   </p>
-                  <p className="tabular-nums text-xs text-slate-400">
+                  <p className="tabular-nums text-xs text-zinc-400">
                     Burst: {formatStatNumber(slot.count * slot.burstBase)} ➔{" "}
-                    <span className="text-emerald-400">
+                    <span className="text-accent-upgrade">
                       {formatStatNumber(slot.count * slot.burstMax)}
                     </span>
                   </p>
@@ -279,7 +279,7 @@ export function ShipCustomizeClient({
                         setPickerQuery("");
                         setActiveSlotId(slot.id);
                       }}
-                      className="w-full rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      className="w-full rounded bg-accent-primary px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent-primary"
                     >
                       Ganti Senjata
                     </button>
@@ -304,13 +304,13 @@ export function ShipCustomizeClient({
             onClick={() => setActiveSlotId(null)}
             aria-hidden="true"
           />
-          <div className="relative z-10 flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-naval-border bg-naval-sidebar">
+          <div className="relative z-10 flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded border border-naval-border bg-naval-sidebar">
             <div className="flex items-center justify-between border-b border-naval-border px-5 py-4">
               <div>
-                <h2 className="text-base font-bold text-slate-50">
+                <h2 className="text-base font-bold text-zinc-100">
                   Pilih {getSlotCategoryLabel(activeSlot.slotCategory)} ({activeSlot.count}X)
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-zinc-400">
                   {filterByShipTier
                     ? `Menampilkan Tier ≤ ${ship.tier}`
                     : "Menampilkan semua Tier"}
@@ -319,7 +319,7 @@ export function ShipCustomizeClient({
               <button
                 type="button"
                 onClick={() => setActiveSlotId(null)}
-                className="rounded border border-naval-border-strong px-3 py-1 text-xs font-semibold text-slate-300 hover:border-blue-500"
+                className="rounded border border-naval-border-strong px-3 py-1 text-xs font-semibold text-zinc-300 hover:border-naval-border-strong"
               >
                 Close
               </button>
@@ -332,13 +332,13 @@ export function ShipCustomizeClient({
                 onChange={(e) => setPickerQuery(e.target.value)}
                 placeholder="Cari nama senjata..."
                 aria-label="Cari senjata"
-                className="w-full rounded-lg border border-naval-border bg-naval-canvas px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+                className="w-full rounded border border-naval-border bg-naval-canvas px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-accent-primary focus:outline-none"
               />
             </div>
 
             <div className="flex-1 space-y-2 overflow-y-auto p-5">
               {pickerCandidates.length === 0 ? (
-                <p className="py-8 text-center text-sm text-slate-400">
+                <p className="py-8 text-center text-sm text-zinc-400">
                   Tidak ada senjata yang cocok dengan pencarian atau filter Tier.
                 </p>
               ) : (
@@ -350,28 +350,28 @@ export function ShipCustomizeClient({
                   return (
                     <div
                       key={cand.slug}
-                      className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3 ${
+                      className={`flex flex-wrap items-center justify-between gap-3 rounded border p-3 ${
                         selected
-                          ? "border-emerald-500 bg-emerald-950/25"
-                          : "border-naval-border bg-naval-surface hover:border-blue-500"
+                          ? "border-accent-upgrade bg-emerald-950/25"
+                          : "border-naval-border bg-naval-surface hover:border-naval-border-strong"
                       }`}
                     >
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-medium text-slate-400">
+                        <p className="text-xs font-medium text-zinc-400">
                           <span style={{ color: candRarityColor }}>{cand.rarity}</span> · Tier{" "}
                           {cand.tier}
                           {cand.target ? ` · ${cand.target}` : ""}
                         </p>
-                        <p className="truncate text-sm font-semibold text-slate-100">
+                        <p className="truncate text-sm font-semibold text-zinc-100">
                           {cand.name}
                         </p>
-                        <p className="tabular-nums mt-1 text-xs text-slate-400">
+                        <p className="tabular-nums mt-1 text-xs text-zinc-400">
                           DPM: {formatStatNumber(cand.dpmBase)} /{" "}
-                          <span className="text-emerald-400">
+                          <span className="text-accent-upgrade">
                             {formatStatNumber(cand.dpmMax)}
                           </span>{" "}
                           · Burst: {formatStatNumber(cand.burstBase)} /{" "}
-                          <span className="text-emerald-400">
+                          <span className="text-accent-upgrade">
                             {formatStatNumber(cand.burstMax)}
                           </span>
                         </p>
@@ -380,10 +380,10 @@ export function ShipCustomizeClient({
                       <button
                         type="button"
                         onClick={() => handleSelectCandidate(cand.slug)}
-                        className={`rounded-lg px-4 py-2 text-xs font-semibold ${
+                        className={`rounded px-4 py-2 text-xs font-semibold ${
                           selected
-                            ? "bg-emerald-600 text-white"
-                            : "bg-blue-600 text-white hover:bg-blue-500"
+                            ? "bg-accent-primary text-white"
+                            : "bg-accent-primary text-white hover:bg-accent-hover"
                         }`}
                       >
                         {selected ? "Terpasang" : "Pilih"}

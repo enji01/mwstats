@@ -46,29 +46,29 @@ export function AppShell({ children }: AppShellProps) {
             <Link
               href="/ships"
               onClick={closeIfMobile}
-              className="text-lg font-bold tracking-tight text-slate-50 hover:text-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="text-lg font-bold tracking-tight text-zinc-100 hover:text-accent-primary focus:outline-none focus:ring-2 focus:ring-accent-primary"
             >
               MW Stats
             </Link>
-            <span className="rounded bg-naval-elevated px-2 py-0.5 text-[11px] font-medium text-slate-300">
-              Localhost
+            <span className="rounded-sm bg-naval-elevated px-2 py-0.5 text-[11px] font-medium text-zinc-400">
+              Local
             </span>
           </div>
 
-          <form onSubmit={handleSearchSubmit} className="mb-4 flex gap-1.5">
+          <form onSubmit={handleSearchSubmit} className="mb-5 flex gap-1.5">
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search"
+              placeholder="Cari kapal, modul..."
               aria-label="Search units"
-              className="w-full rounded-lg border border-naval-border bg-naval-canvas px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+              className="w-full rounded border border-naval-border bg-naval-hover px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-naval-border-strong focus:outline-none"
             />
             <button
               type="submit"
-              className="rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="shrink-0 rounded bg-naval-elevated px-3 py-2 text-xs font-semibold text-zinc-100 transition-colors hover:bg-accent-primary hover:text-white focus:outline-none focus:ring-2 focus:ring-accent-primary"
             >
-              Go
+              Cari
             </button>
           </form>
 
@@ -77,10 +77,10 @@ export function AppShell({ children }: AppShellProps) {
               <Link
                 href="/ships"
                 onClick={closeIfMobile}
-                className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                className={`block rounded px-3 py-2.5 text-sm font-medium transition-colors ${
                   pathname?.startsWith("/ships")
-                    ? "bg-blue-600/20 text-blue-300"
-                    : "text-slate-200 hover:bg-naval-hover"
+                    ? "border-l-2 border-accent-primary bg-accent-primary/15 text-zinc-100"
+                    : "text-zinc-300 hover:bg-naval-hover hover:text-zinc-100"
                 }`}
               >
                 Ships
@@ -89,50 +89,50 @@ export function AppShell({ children }: AppShellProps) {
               <button
                 type="button"
                 onClick={() => setSubMenu("modules")}
-                className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${
+                className={`flex w-full items-center justify-between rounded px-3 py-2.5 text-left text-sm font-medium transition-colors ${
                   pathname?.startsWith("/modules")
-                    ? "bg-blue-600/20 text-blue-300"
-                    : "text-slate-200 hover:bg-naval-hover"
+                    ? "border-l-2 border-accent-primary bg-accent-primary/15 text-zinc-100"
+                    : "text-zinc-300 hover:bg-naval-hover hover:text-zinc-100"
                 }`}
               >
                 <span>Modules</span>
-                <span className="text-xs text-slate-400">&rsaquo;</span>
+                <span className="text-xs text-zinc-500">&rsaquo;</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setSubMenu("aircraft")}
-                className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${
+                className={`flex w-full items-center justify-between rounded px-3 py-2.5 text-left text-sm font-medium transition-colors ${
                   pathname?.startsWith("/aircraft")
-                    ? "bg-blue-600/20 text-blue-300"
-                    : "text-slate-200 hover:bg-naval-hover"
+                    ? "border-l-2 border-accent-primary bg-accent-primary/15 text-zinc-100"
+                    : "text-zinc-300 hover:bg-naval-hover hover:text-zinc-100"
                 }`}
               >
                 <span>Aircraft</span>
-                <span className="text-xs text-slate-400">&rsaquo;</span>
+                <span className="text-xs text-zinc-500">&rsaquo;</span>
               </button>
 
               <Link
                 href="/uuvs"
                 onClick={closeIfMobile}
-                className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                className={`block rounded px-3 py-2.5 text-sm font-medium transition-colors ${
                   pathname?.startsWith("/uuvs")
-                    ? "bg-blue-600/20 text-blue-300"
-                    : "text-slate-200 hover:bg-naval-hover"
+                    ? "border-l-2 border-accent-primary bg-accent-primary/15 text-zinc-100"
+                    : "text-zinc-300 hover:bg-naval-hover hover:text-zinc-100"
                 }`}
               >
                 Unmanned Vessels
               </Link>
 
-              <div className="my-2 border-t border-naval-border" />
+              <div className="my-2.5 border-t border-naval-border" />
 
               <Link
                 href="/presets"
                 onClick={closeIfMobile}
-                className={`block rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
+                className={`block rounded px-3 py-2.5 text-sm font-medium transition-colors ${
                   pathname?.startsWith("/presets")
-                    ? "bg-blue-600/20 text-blue-300"
-                    : "text-emerald-300 hover:bg-naval-hover"
+                    ? "border-l-2 border-accent-primary bg-accent-primary/15 text-zinc-100"
+                    : "text-zinc-200 hover:bg-naval-hover hover:text-white"
                 }`}
               >
                 Preset
@@ -145,20 +145,20 @@ export function AppShell({ children }: AppShellProps) {
               <button
                 type="button"
                 onClick={() => setSubMenu("root")}
-                className="mb-2 flex w-full items-center gap-2 rounded-lg border border-naval-border bg-naval-canvas px-3 py-2 text-xs font-semibold text-slate-300 hover:border-blue-500"
+                className="mb-2 flex w-full items-center gap-2 rounded border border-naval-border bg-naval-hover px-3 py-2 text-xs font-semibold text-zinc-300 hover:border-naval-border-strong hover:text-white"
               >
                 <span>&lsaquo; Back</span>
-                <span className="ml-auto text-slate-500">Modules</span>
+                <span className="ml-auto text-zinc-500">Modules</span>
               </button>
               {NAV_MODULE_CATEGORIES.map((cat) => (
                 <Link
                   key={cat.slug}
                   href={cat.href}
                   onClick={closeIfMobile}
-                  className={`block rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  className={`block rounded px-3 py-2 text-sm font-medium transition-colors ${
                     pathname === cat.href
-                      ? "bg-blue-600/20 text-blue-300"
-                      : "text-slate-200 hover:bg-naval-hover"
+                      ? "border-l-2 border-accent-primary bg-accent-primary/15 text-zinc-100"
+                      : "text-zinc-300 hover:bg-naval-hover hover:text-zinc-100"
                   }`}
                 >
                   {cat.label}
@@ -172,20 +172,20 @@ export function AppShell({ children }: AppShellProps) {
               <button
                 type="button"
                 onClick={() => setSubMenu("root")}
-                className="mb-2 flex w-full items-center gap-2 rounded-lg border border-naval-border bg-naval-canvas px-3 py-2 text-xs font-semibold text-slate-300 hover:border-blue-500"
+                className="mb-2 flex w-full items-center gap-2 rounded border border-naval-border bg-naval-hover px-3 py-2 text-xs font-semibold text-zinc-300 hover:border-naval-border-strong hover:text-white"
               >
                 <span>&lsaquo; Back</span>
-                <span className="ml-auto text-slate-500">Aircraft</span>
+                <span className="ml-auto text-zinc-500">Aircraft</span>
               </button>
               {NAV_AIRCRAFT_CATEGORIES.map((cat) => (
                 <Link
                   key={cat.slug}
                   href={cat.href}
                   onClick={closeIfMobile}
-                  className={`block rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  className={`block rounded px-3 py-2 text-sm font-medium transition-colors ${
                     pathname === cat.href
-                      ? "bg-blue-600/20 text-blue-300"
-                      : "text-slate-200 hover:bg-naval-hover"
+                      ? "border-l-2 border-accent-primary bg-accent-primary/15 text-zinc-100"
+                      : "text-zinc-300 hover:bg-naval-hover hover:text-zinc-100"
                   }`}
                 >
                   {cat.label}
@@ -195,7 +195,7 @@ export function AppShell({ children }: AppShellProps) {
           )}
         </div>
 
-        <div className="border-t border-naval-border pt-3 text-xs text-slate-500">
+        <div className="border-t border-naval-border pt-3 text-xs text-zinc-500">
           <p>Modern Warships v0.110.2</p>
           <p className="mt-0.5">Local Loadout &amp; Compare</p>
         </div>
@@ -204,23 +204,23 @@ export function AppShell({ children }: AppShellProps) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-naval-canvas text-slate-50 lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-naval-canvas text-zinc-100 lg:flex-row">
       {/* Mobile Top Bar */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-naval-border bg-naval-sidebar px-4 py-3 lg:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
           aria-label="Open menu"
-          className="rounded-lg border border-naval-border-strong bg-naval-surface px-3 py-1.5 text-xs font-semibold text-slate-100"
+          className="rounded border border-naval-border-strong bg-naval-surface px-3 py-1.5 text-xs font-semibold text-zinc-200"
         >
           Menu
         </button>
-        <Link href="/ships" className="text-base font-bold text-slate-50">
+        <Link href="/ships" className="text-base font-bold text-zinc-100">
           MW Stats
         </Link>
         <Link
           href="/presets"
-          className="rounded-lg border border-naval-border-strong bg-naval-surface px-2.5 py-1.5 text-xs font-semibold text-emerald-300"
+          className="rounded border border-naval-border-strong bg-naval-surface px-2.5 py-1.5 text-xs font-semibold text-zinc-200"
         >
           Preset
         </Link>
@@ -231,11 +231,11 @@ export function AppShell({ children }: AppShellProps) {
         <div className="sticky top-0 h-screen overflow-y-auto">{renderNavContent(false)}</div>
       </aside>
 
-      {/* Mobile Drawer (Conditional Unmount) */}
+      {/* Mobile Drawer */}
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/70"
+            className="fixed inset-0 bg-black/75"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
@@ -244,7 +244,7 @@ export function AppShell({ children }: AppShellProps) {
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="rounded border border-naval-border-strong px-2.5 py-1 text-xs font-semibold text-slate-300"
+                className="rounded border border-naval-border-strong px-2.5 py-1 text-xs font-semibold text-zinc-300"
               >
                 Close
               </button>
@@ -255,7 +255,7 @@ export function AppShell({ children }: AppShellProps) {
       ) : null}
 
       {/* Main Content */}
-      <main className="min-w-0 flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-8">{children}</main>
+      <main className="min-w-0 flex-1 px-4 py-6 pb-24 sm:px-8 lg:px-10">{children}</main>
       <CompareTray />
     </div>
   );

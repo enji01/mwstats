@@ -26,9 +26,9 @@ export function EntityImage({ src, alt, subtitle, className = "" }: EntityImageP
       <div
         className={`flex h-full w-full flex-col items-center justify-center bg-naval-inset px-4 text-center ${className}`}
       >
-        <span className="line-clamp-2 text-sm font-semibold text-slate-300">{alt}</span>
+        <span className="line-clamp-2 text-sm font-semibold text-zinc-200">{alt}</span>
         {subtitle ? (
-          <span className="mt-1 text-xs text-slate-500">{subtitle}</span>
+          <span className="mt-1 text-xs text-zinc-400">{subtitle}</span>
         ) : null}
       </div>
     );
@@ -41,7 +41,7 @@ export function EntityImage({ src, alt, subtitle, className = "" }: EntityImageP
       src={src}
       alt={alt}
       onError={() => setFailed(true)}
-      className={`h-full w-full object-contain p-2 ${className}`}
+      className={`h-full w-full object-cover ${className}`}
     />
   );
 }

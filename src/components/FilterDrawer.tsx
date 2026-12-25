@@ -64,11 +64,11 @@ export function FilterDrawer({
       />
       <aside className="relative z-10 flex h-full w-full max-w-sm flex-col border-l border-naval-border bg-naval-sidebar">
         <div className="flex items-center justify-between border-b border-naval-border px-5 py-4">
-          <h2 className="text-base font-bold text-slate-50">{title}</h2>
+          <h2 className="text-base font-bold text-zinc-100">{title}</h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded border border-naval-border-strong px-2.5 py-1 text-xs font-semibold text-slate-300 hover:border-blue-500"
+            className="rounded border border-naval-border-strong px-2.5 py-1 text-xs font-semibold text-zinc-300 hover:border-naval-border-strong"
           >
             Close
           </button>
@@ -76,7 +76,7 @@ export function FilterDrawer({
 
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
           <div>
-            <label htmlFor="filter-name-input" className="block text-xs font-semibold text-slate-300">
+            <label htmlFor="filter-name-input" className="block text-xs font-semibold text-zinc-300">
               Filter by name
             </label>
             <input
@@ -85,23 +85,23 @@ export function FilterDrawer({
               value={draft.query}
               onChange={(e) => setDraft((p) => ({ ...p, query: e.target.value }))}
               placeholder="Ketik nama unit..."
-              className="mt-1.5 w-full rounded-lg border border-naval-border bg-naval-canvas px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+              className="mt-1.5 w-full rounded border border-naval-border bg-naval-canvas px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-accent-primary focus:outline-none"
             />
           </div>
 
           {options.tiers.length > 0 ? (
             <div>
-              <h3 className="mb-2 text-xs font-semibold text-slate-300">Tier</h3>
+              <h3 className="mb-2 text-xs font-semibold text-zinc-300">Tier</h3>
               <div className="flex flex-wrap gap-2">
                 {options.tiers.map((t) => {
                   const checked = draft.tiers.includes(t);
                   return (
                     <label
                       key={t}
-                      className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`cursor-pointer rounded border px-3 py-1.5 text-xs font-semibold transition-colors ${
                         checked
-                          ? "border-blue-500 bg-blue-600/20 text-blue-300"
-                          : "border-naval-border bg-naval-surface text-slate-300 hover:border-blue-500"
+                          ? "border-accent-primary bg-accent-primary/15 text-zinc-100"
+                          : "border-naval-border bg-naval-surface text-zinc-300 hover:border-naval-border-strong"
                       }`}
                     >
                       <input
@@ -120,17 +120,17 @@ export function FilterDrawer({
 
           {options.rarities.length > 0 ? (
             <div>
-              <h3 className="mb-2 text-xs font-semibold text-slate-300">Rarity</h3>
+              <h3 className="mb-2 text-xs font-semibold text-zinc-300">Rarity</h3>
               <div className="flex flex-wrap gap-2">
                 {options.rarities.map((r) => {
                   const checked = draft.rarities.includes(r);
                   return (
                     <label
                       key={r}
-                      className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`cursor-pointer rounded border px-3 py-1.5 text-xs font-semibold transition-colors ${
                         checked
-                          ? "border-blue-500 bg-blue-600/20 text-blue-300"
-                          : "border-naval-border bg-naval-surface text-slate-300 hover:border-blue-500"
+                          ? "border-accent-primary bg-accent-primary/15 text-zinc-100"
+                          : "border-naval-border bg-naval-surface text-zinc-300 hover:border-naval-border-strong"
                       }`}
                     >
                       <input
@@ -149,17 +149,17 @@ export function FilterDrawer({
 
           {options.types.length > 1 ? (
             <div>
-              <h3 className="mb-2 text-xs font-semibold text-slate-300">Type</h3>
+              <h3 className="mb-2 text-xs font-semibold text-zinc-300">Type</h3>
               <div className="grid grid-cols-2 gap-1.5">
                 {options.types.map((tp) => {
                   const checked = draft.types.includes(tp);
                   return (
                     <label
                       key={tp}
-                      className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition-colors ${
+                      className={`flex cursor-pointer items-center gap-2 rounded border px-2.5 py-1.5 text-xs transition-colors ${
                         checked
-                          ? "border-blue-500 bg-blue-600/20 text-blue-200"
-                          : "border-naval-border bg-naval-surface text-slate-300 hover:border-blue-500"
+                          ? "border-accent-primary bg-accent-primary/20 text-blue-200"
+                          : "border-naval-border bg-naval-surface text-zinc-300 hover:border-naval-border-strong"
                       }`}
                     >
                       <input
@@ -178,17 +178,17 @@ export function FilterDrawer({
 
           {options.countries.length > 1 ? (
             <div>
-              <h3 className="mb-2 text-xs font-semibold text-slate-300">Country</h3>
+              <h3 className="mb-2 text-xs font-semibold text-zinc-300">Country</h3>
               <div className="grid max-h-48 grid-cols-2 gap-1.5 overflow-y-auto pr-1">
                 {options.countries.map((c) => {
                   const checked = draft.countries.includes(c);
                   return (
                     <label
                       key={c}
-                      className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition-colors ${
+                      className={`flex cursor-pointer items-center gap-2 rounded border px-2.5 py-1.5 text-xs transition-colors ${
                         checked
-                          ? "border-blue-500 bg-blue-600/20 text-blue-200"
-                          : "border-naval-border bg-naval-surface text-slate-300 hover:border-blue-500"
+                          ? "border-accent-primary bg-accent-primary/20 text-blue-200"
+                          : "border-naval-border bg-naval-surface text-zinc-300 hover:border-naval-border-strong"
                       }`}
                     >
                       <input
@@ -210,14 +210,14 @@ export function FilterDrawer({
           <button
             type="button"
             onClick={handleReset}
-            className="flex-1 rounded-lg border border-naval-border-strong bg-naval-surface px-4 py-2.5 text-sm font-semibold text-slate-300 hover:border-blue-500"
+            className="flex-1 rounded border border-naval-border-strong bg-naval-surface px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:border-naval-border-strong"
           >
             Reset
           </button>
           <button
             type="button"
             onClick={handleApply}
-            className="flex-1 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500"
+            className="flex-1 rounded bg-accent-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover"
           >
             Apply filters
           </button>

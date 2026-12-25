@@ -2,14 +2,17 @@
 @import "../styles/design-tokens.css";
 
 @theme {
-  --color-naval-canvas: #0b111e;
-  --color-naval-inset: #0f172a;
-  --color-naval-sidebar: #111827;
-  --color-naval-surface: #162032;
-  --color-naval-hover: #1c2940;
-  --color-naval-elevated: #1e293b;
-  --color-naval-border: #24324a;
-  --color-naval-border-strong: #334155;
+  --color-naval-canvas: #1f262c;
+  --color-naval-inset: #27313a;
+  --color-naval-sidebar: #121518;
+  --color-naval-surface: #15181c;
+  --color-naval-hover: #1c2026;
+  --color-naval-elevated: #232930;
+  --color-naval-border: #2b333c;
+  --color-naval-border-strong: #3a4450;
+  --color-accent-primary: #d94a3d;
+  --color-accent-hover: #c23e32;
+  --color-accent-upgrade: #2eab6f;
 }
 
 body {
